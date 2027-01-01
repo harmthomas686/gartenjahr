@@ -33,6 +33,12 @@ Die Nachricht kommt jeden Morgen um ca. 6:37 (Sommerzeit 7:37), aber nur wenn es
 und am Monatsersten als Erinnerung. Ans Gießen erinnert sie nur Montag, Mittwoch und Freitag,
 weil sie den Knopf „Gegossen“ in der App nicht kennt.
 
+## Datensicherung
+
+Häkchen, Notizen, eigene Bäume, Spritztagebuch und „Gegossen“ liegen nur am Handy.
+In der App unter „Bäume“ → „Jetzt sichern“ entsteht eine Datei, die sich dort auch wieder einlesen lässt,
+zum Beispiel auf einem neuen Handy. Die Datei nicht in dieses Repository legen, sonst ist sie öffentlich.
+
 ## Kosten
 
 Alles kostenlos: GeoSphere Austria (Daten CC BY 4.0), GitHub Pages und Actions, ntfy.

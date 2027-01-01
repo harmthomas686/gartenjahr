@@ -148,7 +148,7 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
     <p class="hist" id="tbinfo" role="status" style="margin:0"></p>
   </form>
   <div id="tbliste"></div>
-  <p class="foot">Das Tagebuch wird nur auf diesem Handy gespeichert. Wer die Browserdaten löscht, löscht auch die Einträge.</p>
+  <p class="foot">Das Tagebuch wird nur auf diesem Handy gespeichert. Wer die Browserdaten löscht, löscht auch die Einträge. Eine Sicherung machst du unter „Bäume“.</p>
 </section>
 
 <section id="baeume" hidden>
@@ -162,7 +162,14 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
     <select id="nform" aria-label="Form"><option>Hochstamm</option><option>Halbstamm</option><option>Buschbaum</option><option>Spindel</option><option>Strauch</option></select>
     <button class="btn full" type="submit">Hinzufügen</button>
   </form>
-  <p class="foot">Häkchen, Notizen und neue Bäume werden auf diesem Handy gespeichert.</p>
+  <h2>Datensicherung</h2>
+  <div class="calc" id="sich">
+    <p style="margin:0">Häkchen, Notizen, Bäume, Spritztagebuch und „Gegossen“ liegen nur auf diesem Handy. Mit der Sicherungsdatei kannst du sie aufheben oder auf ein neues Handy mitnehmen.</p>
+    <p class="hist" id="sstand" style="margin:0"></p>
+    <button type="button" class="btn" id="sexp">Jetzt sichern</button>
+    <label>Sicherung einlesen<input type="file" id="simp" accept=".json,application/json"></label>
+    <div id="sinfo" aria-live="polite"></div>
+  </div>
   <p class="foot"><a href="pflegekalender.html">Pflegekalender als Übersicht</a> · <a href="gartenjahr.ics">Kalenderdatei (.ics)</a></p>
 </section>
 <p class="foot">Wetterdaten: GeoSphere Austria (CC BY 4.0). Für Spritzmittel gilt die Gebrauchsanleitung, die App gibt nur Hinweise.</p>
@@ -265,7 +272,9 @@ function analysiere(tag){
 const today=new Date();let sim="",kmon=today.getMonth()+1;
 let done=load("gj-done",{}),trees=load("gj-trees",null)||TREES.map((t,i)=>({id:"t"+i,art:t[0],sorte:t[1],jahr:t[2],form:t[3],notiz:""}));
 const tagObj=()=>{if(sim){const [y,m,d]=sim.split("-").map(Number);return{y,m,d}}return{y:today.getFullYear(),m:today.getMonth()+1,d:today.getDate()}};
-const key=(i,y)=>y+":"+i;
+// Häkchen hängen am Titel der Arbeit, damit sie nach einer Änderung der Liste an der richtigen Stelle bleiben.
+const key=(i,y)=>y+":"+T[i][3];
+{let alt=false;for(const k of Object.keys(done)){const m=/^(\d{4}):(\d+)$/.exec(k);if(m){delete done[k];if(T[m[2]])done[key(m[2],m[1])]=1;alt=true}}if(alt)save("gj-done",done)}
 
 function taskHTML(i,y){const t=T[i],dn=!!done[key(i,y)];return `<label class="task${dn?" done":""}"><input type="checkbox" data-i="${i}" data-y="${y}" ${dn?"checked":""}><span><b>${esc(t[3])}</b><p>${esc(t[4])}</p><span class="tags"><span class="k" style="background:${CATS[t[1]][1]}">${CATS[t[1]][0]}</span>${t[2].map(g=>`<span>${esc(g)}</span>`).join("")}</span></span></label>`}
 function list(m,y,el,prog){const ids=T.map((t,i)=>i).filter(i=>T[i][0].includes(m));ids.sort((a,b)=>!!done[key(a,y)]-!!done[key(b,y)]);$(el).innerHTML=ids.map(i=>taskHTML(i,y)).join("")||'<p class="hist">Nichts geplant.</p>';const n=ids.filter(i=>done[key(i,y)]).length;$(prog).style.width=(ids.length?n/ids.length*100:0)+"%";return [n,ids.length]}
@@ -374,7 +383,40 @@ $("tbf").addEventListener("submit",ev=>{ev.preventDefault();const e=entwurf(),sa
   tb=neu;ev.target.reset();$("tbd").value=heuteIso();tbWarn();drawTb();sag("Eingetragen.")});
 $("tbliste").addEventListener("click",ev=>{const b=ev.target,id=b.dataset.tbdel;if(!id)return;if(b.dataset.sure){tb=tb.filter(e=>String(e.id)!==id);save("gj-spritz",tb);drawTb();tbWarn()}else{b.dataset.sure=1;b.textContent="Wirklich löschen?"}});
 
-function show(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({heute:drawHeute,kalender:drawKal,spritzen:()=>{drawSpritzen();drawTbBaeume();tbWarn();drawTb()},baeume:drawTrees})[tab]();scrollTo(0,0)}
+// Datensicherung
+const SKEYS=["gj-done","gj-trees","gj-spritz","gj-giess","gj-boden"];
+const stand=()=>({"gj-done":done,"gj-trees":trees,"gj-spritz":tb,"gj-giess":gg,"gj-boden":+load("gj-boden",1)||1});
+function setze(s){const vor=SKEYS.map(k=>localStorage.getItem(k));
+  try{SKEYS.forEach(k=>localStorage.setItem(k,JSON.stringify(s[k])))}catch(e){try{SKEYS.forEach((k,i)=>vor[i]==null?localStorage.removeItem(k):localStorage.setItem(k,vor[i]))}catch(x){}throw new Error("Speichern hat nicht geklappt. Deine bisherigen Daten sind unverändert.")}
+  done=s["gj-done"];trees=s["gj-trees"];tb=s["gj-spritz"];gg=s["gj-giess"];drawTrees()}
+// Liest eine Sicherung und prüft jeden Wert. Bei einem Fehler wird nichts übernommen.
+function lies(text){
+  const nein=()=>{throw new Error("Diese Datei ist keine gültige Gartenjahr-Sicherung.")};
+  let d;try{d=JSON.parse(text)}catch(e){nein()}
+  if(d?.app!=="gartenjahr"||!d.daten)nein();if(d.version!==1)throw new Error("Die Sicherung stammt aus einer neueren App. Bitte zuerst die App neu laden.");
+  const q=d.daten,obj=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:nein(),arr=x=>Array.isArray(x)&&x.length<=5000?x:nein(),str=(x,n=5000)=>typeof x==="string"&&x.length<=n?x:nein(),num=x=>x===""?"":typeof x==="number"&&isFinite(x)&&x>=0?x:nein(),
+    dat=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))?x:nein();
+  const erl={};Object.keys(obj(q["gj-done"])).forEach(k=>/^\d{4}:./.test(k)?erl[k]=1:nein());
+  const gi={};Object.entries(obj(q["gj-giess"])).forEach(([k,v])=>{if(GIESSEN.some(g=>g.id===k))gi[k]=arr(v).map(dat).slice(-10)});
+  const b=arr(q["gj-trees"]).map(t=>({id:str(obj(t).id,60),art:str(t.art,100),sorte:str(t.sorte,200),jahr:num(t.jahr),form:str(t.form,100),notiz:str(t.notiz)}));
+  const s=arr(q["gj-spritz"]).map(e=>({id:num(obj(e).id)||nein(),datum:dat(e.datum),mittel:MITTEL.some(m=>m.id===e.mittel)?e.mittel:"andere",name:str(e.name,100),baeume:arr(e.baeume).map(x=>({id:str(obj(x).id,60),name:str(x.name,300),art:str(x.art,100)})),liter:num(e.liter),warte:num(e.warte),notiz:str(e.notiz)}));
+  if(new Set(b.map(t=>t.id)).size!==b.length||new Set(s.map(e=>e.id)).size!==s.length)nein();
+  return {"gj-done":erl,"gj-trees":b,"gj-spritz":s,"gj-giess":gi,"gj-boden":[0.7,1,1.3].includes(q["gj-boden"])?q["gj-boden"]:1,am:typeof d.erstellt==="string"?d.erstellt.slice(0,10):""}}
+const zaehl=s=>`Bäume ${s["gj-trees"].length} (mit Notiz ${s["gj-trees"].filter(t=>t.notiz).length}), Tagebuch ${s["gj-spritz"].length}, Häkchen ${Object.keys(s["gj-done"]).length}`;
+const sag=(art,t,x,knopf="")=>$("sinfo").innerHTML=`<div class="rec ${art}" style="background:var(--${art==="tun"?"ok":"warn"})"><b>${esc(t)}</b><p>${esc(x)}</p>${knopf?`<div class="row">${knopf}</div>`:""}</div>`;
+let neu=null,vorher=null;
+function drawSich(){const l=load("gj-gesichert","");$("sstand").textContent=(l?`Letzte Sicherung: ${nrTxt(tagNr(l))}. `:"Noch keine Sicherung gemacht. ")+"Aktuell: "+zaehl(stand())+"."}
+$("sexp").addEventListener("click",()=>{const n=`gartenjahr-sicherung-${heuteIso()}.json`,u=URL.createObjectURL(new Blob([JSON.stringify({app:"gartenjahr",version:1,erstellt:heuteIso(),daten:stand()},null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);save("gj-gesichert",heuteIso());drawSich();sag("tun","Sicherung erstellt",`Die Datei ${n} liegt bei den Downloads. Kopier sie am besten auch in Google Drive oder schick sie dir per Mail.`)});
+$("simp").addEventListener("change",async e=>{const f=e.target.files[0];neu=null;if(!f)return;
+  try{if(f.size>2e7)throw new Error("Die Datei ist zu groß für eine Gartenjahr-Sicherung.");neu=lies(await f.text());sag("warn","Diese Sicherung einlesen?",`${neu.am?`Vom ${neu.am.split("-").reverse().map(Number).join(".")}: `:""}${zaehl(neu)}. Sie ersetzt alles, was jetzt auf diesem Handy gespeichert ist: ${zaehl(stand())}.`,'<button type="button" class="btn" data-s="ja">Ersetzen</button><button type="button" class="btn ghost" data-s="nein">Abbrechen</button>')}
+  catch(x){sag("warn","Nicht eingelesen",x.message)}e.target.value=""});
+$("sinfo").addEventListener("click",e=>{const w=e.target.dataset.s;if(!w)return;
+  try{if(w==="ja"&&neu){vorher=structuredClone(stand());setze(neu);neu=null;sag("tun","Sicherung eingelesen",zaehl(stand())+".",'<button type="button" class="btn ghost" data-s="zur">Rückgängig</button>')}
+    else if(w==="zur"&&vorher){setze(vorher);vorher=null;sag("tun","Rückgängig gemacht","Der vorige Stand ist wieder da.")}
+    else{neu=null;$("sinfo").innerHTML=""}}catch(x){sag("warn","Nicht eingelesen",x.message)}drawSich()});
+if(matchMedia("(display-mode: standalone)").matches)navigator.storage?.persist?.().catch(()=>{});
+
+function show(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({heute:drawHeute,kalender:drawKal,spritzen:()=>{drawSpritzen();drawTbBaeume();tbWarn();drawTb()},baeume:()=>{drawTrees();drawSich()}})[tab]();scrollTo(0,0)}
 document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)});
 document.addEventListener("change",e=>{const c=e.target;if(c.matches(".task input")){const k=key(c.dataset.i,c.dataset.y);if(c.checked)done[k]=1;else delete done[k];save("gj-done",done);$("heute").hidden?drawKal():drawHeute()}});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(b){kmon=+b.dataset.m;drawKal()}});
