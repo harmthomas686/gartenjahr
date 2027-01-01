@@ -7,7 +7,7 @@ für Spritzen, Schnitt, Frost und Gießen (GeoSphere Austria) und eine tägliche
 
 | Datei | Wofür |
 |---|---|
-| `index.html` | Die App: Heute (Wetter + Empfehlungen + Arbeiten), Kalender, Spritzen (Dosierrechner), Bäume |
+| `index.html` | Die App: Heute (Wetter + Empfehlungen + Arbeiten), Kalender, Spritzen (Dosierrechner und Spritztagebuch), Bäume |
 | `pflegekalender.html` | Alle Arbeiten als Übersicht zum Filtern und Drucken |
 | `daten.js` | **Alle Pflanzen, Arbeiten und Spritzmittel** – hier wird ergänzt oder geändert |
 | `gartenjahr.ics` | Jährliche Erinnerungen für den Handy-Kalender |

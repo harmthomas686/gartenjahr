@@ -78,6 +78,13 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
 .erg{font-family:Alegreya,serif;font-size:32px;font-weight:800;line-height:1.1}
 .erg small{display:block;font:15px/1.4 "Alegreya Sans",sans-serif;color:var(--mut);margin-top:4px}
 #sout{display:grid;gap:10px;margin-top:12px}#sout .rec{margin:0}#sout ul{margin:6px 0 0;padding-left:20px;font-size:16px}
+.calc textarea{width:100%;min-height:60px}
+.wahl{border:0;margin:0;padding:0}.wahl legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.wahl div{display:flex;flex-wrap:wrap;gap:6px}
+.calc .wahl label{display:flex;align-items:center;gap:7px;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 10px;min-height:44px}
+.calc .wahl input{width:20px;height:20px;min-height:0;margin:0;accent-color:#2b8a3e}
+.calc .rec{margin:0;background:var(--warn)}.calc .rec ul{margin:6px 0 0;padding-left:20px;font-size:16px}
+#tbliste{margin-top:14px}#tbliste .row{justify-content:flex-end}
 .test{font-size:13px;color:var(--mut);margin:10px 0 0}
 </style>
 </head>
@@ -118,6 +125,25 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
   </div>
   <div id="sout" aria-live="polite"></div>
   <p class="foot">Verbindlich ist immer das Etikett deiner Packung. Nur anwenden, wenn das Mittel für die Pflanze und für den Hausgarten zugelassen ist. Wie viel Brühe du brauchst, testest du am besten einmal mit klarem Wasser.</p>
+  <h2>Spritztagebuch</h2>
+  <form class="calc" id="tbf">
+    <div class="zwei">
+      <label>Datum<input id="tbd" type="date" required></label>
+      <label>Mittel<select id="tbm"></select></label>
+    </div>
+    <label id="tbn-l">Name des Mittels<input id="tbn" maxlength="60" placeholder="z. B. Kupfermittel"></label>
+    <fieldset class="wahl"><legend>Gespritzt an</legend><div id="tbb"></div></fieldset>
+    <div class="zwei">
+      <label>Brühe in Liter<input id="tbl" inputmode="decimal" placeholder="optional"></label>
+      <label>Wartezeit in Tagen<input id="tbw" inputmode="numeric" placeholder="laut Etikett"></label>
+    </div>
+    <label>Notiz<textarea id="tbt" maxlength="500" placeholder="Befall, Wetter, Wirkung …"></textarea></label>
+    <div id="tbwarn" aria-live="polite"></div>
+    <button class="btn" type="submit">Eintragen</button>
+    <p class="hist" id="tbinfo" role="status" style="margin:0"></p>
+  </form>
+  <div id="tbliste"></div>
+  <p class="foot">Das Tagebuch wird nur auf diesem Handy gespeichert. Wer die Browserdaten löscht, löscht auch die Einträge.</p>
 </section>
 
 <section id="baeume" hidden>
@@ -238,7 +264,7 @@ function drawHeute(){
   const tg=tagObj();
   $("wx").innerHTML=days.map(d=>{const rs=byDay(d),tn=Math.min(...rs.map(r=>r.t)),tx=Math.max(...rs.map(r=>r.t)),rr=rs.reduce((s,r)=>s+r.r,0),b=Math.max(...rs.map(r=>r.b));return `<div class="day"><b>${wd(d)}</b><div class="t">${tx.toFixed(0)}° <span style="font-size:16px;color:var(--mut)">/ ${tn.toFixed(0)}°</span></div><small>${rr.toFixed(1)} mm Regen<br>Böen ${(b*3.6).toFixed(0)} km/h</small></div>`}).join("");
   $("hist").textContent=`Letzte 7 Tage: ${WX.hist.regen_7t.toFixed(1)} mm Regen, ${WX.hist.tmin_7t.toFixed(0)} bis ${WX.hist.tmax_7t.toFixed(0)} °C`;
-  $("recs").innerHTML=analysiere(tg).map(([s,t,x])=>`<div class="rec ${s}"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("");
+  $("recs").innerHTML=[...warteRecs(),...analysiere(tg)].map(([s,t,x])=>`<div class="rec ${s}"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("");
   const [n,all]=list(tg.m,tg.y,"mtasks","mprog");
   $("mtitle").textContent=`${M[tg.m-1]}${sim?" (Test)":""}: ${n} von ${all} erledigt`;
   $("sub").textContent=`Pönning · Kapelln · ${today.toLocaleDateString("de-AT",{weekday:"long",day:"numeric",month:"long"})}`;
@@ -278,7 +304,41 @@ $("smit").innerHTML=MITTEL.map(m=>`<option value="${m.id}">${esc(m.name)}</optio
 $("smit").addEventListener("change",waehleMittel);$("spfl").addEventListener("change",drawSpritzen);$("slit").addEventListener("input",drawSpritzen);$("sml").addEventListener("input",drawSpritzen);
 waehleMittel();
 
-function show(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({heute:drawHeute,kalender:drawKal,spritzen:drawSpritzen,baeume:drawTrees})[tab]();scrollTo(0,0)}
+// Spritztagebuch
+let tb=load("gj-spritz",[]);
+const EXTRA=[["x-holler1","Holler (Stamm)","Holler"],["x-holler2","Holler Haschberg","Holler"],["x-pfaff","Pfaffenhütchen","Pfaffenhütchen"],["x-beeren","Beeren","Beeren"]];
+const ziele=()=>[...[...trees].sort((a,b)=>a.art.localeCompare(b.art)).map(t=>({id:t.id,name:`${t.art} ${t.sorte}`,art:t.art})),...EXTRA.map(([id,name,art])=>({id,name,art}))];
+const tagNr=s=>{const [y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
+const nrTxt=n=>{const d=new Date(n*864e5);return `${d.getUTCDate()}.${d.getUTCMonth()+1}.${d.getUTCFullYear()}`};
+const heuteIso=()=>`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+const gleich=(a,b)=>a.mittel===b.mittel&&(a.mittel!=="andere"||a.name.toLowerCase()===b.name.toLowerCase());
+function entwurf(){const m=MITTEL.find(x=>x.id===$("tbm").value),an=[...document.querySelectorAll("#tbb input:checked")].map(x=>x.value);
+  return {datum:$("tbd").value,mittel:m?m.id:"andere",name:m?m.name:$("tbn").value.trim(),baeume:ziele().filter(z=>an.includes(z.id)),liter:zahl($("tbl").value)||"",warte:Math.round(zahl($("tbw").value))||"",notiz:$("tbt").value.trim()}}
+function pruefe(e){
+  const w=[],m=MITTEL.find(x=>x.id===e.mittel);if(!e.datum||!m)return w;
+  if(m.ml==null)w.push(`${m.name}: Auf dem Etikett steht keine Anwendung für Obst.`);
+  const nr=tagNr(e.datum),namen=a=>a.map(b=>b.name).join(", ");
+  const nein=e.baeume.filter(b=>m.pflanzen[b.art]==="nein");if(nein.length)w.push(`Nicht anwenden an: ${namen(nein)}.`);
+  const et=m.ml==null?[]:e.baeume.filter(b=>!m.pflanzen[b.art]||m.pflanzen[b.art]==="etikett");if(et.length)w.push(`Zuerst das Etikett prüfen: ${namen(et)}.`);
+  e.baeume.forEach(b=>{const alt=tb.filter(x=>gleich(x,e)&&x.baeume.some(y=>y.id===b.id));
+    if(m.abstand){const nah=alt.filter(x=>Math.abs(tagNr(x.datum)-nr)<m.abstand).sort((x,y)=>tagNr(y.datum)-tagNr(x.datum))[0];if(nah){const n=tagNr(nah.datum);w.push(`${b.name}: Abstand zu kurz, schon eingetragen am ${nrTxt(n)}.${n<=nr?` Wieder möglich ab ${nrTxt(n+m.abstand)}.`:` Mindestens ${m.abstand} Tage nötig.`}`)}}
+    if(m.max){const n=alt.filter(x=>x.datum.slice(0,4)===e.datum.slice(0,4)).length;if(n>=m.max)w.push(`${b.name}: in diesem Jahr schon ${n}-mal behandelt, höchstens ${m.max}-mal erlaubt.`)}});
+  return w}
+function warteRecs(){const h=tagNr(heuteIso());return tb.filter(e=>e.warte&&tagNr(e.datum)<=h&&tagNr(e.datum)+e.warte>h).map(e=>["warn","Wartezeit läuft: noch nicht ernten",`${e.baeume.map(b=>b.name).join(", ")}: ${e.name} am ${nrTxt(tagNr(e.datum))}. Ernte ab ${nrTxt(tagNr(e.datum)+e.warte)}.`])}
+function tbWarn(){$("tbn-l").style.display=$("tbm").value==="andere"?"":"none";const w=pruefe(entwurf());$("tbwarn").innerHTML=w.length?`<div class="rec warn"><b>Achtung</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+function drawTbBaeume(){const an=new Set([...document.querySelectorAll("#tbb input:checked")].map(x=>x.value));$("tbb").innerHTML=ziele().map(z=>`<label><input type="checkbox" value="${esc(z.id)}" ${an.has(z.id)?"checked":""}>${esc(z.name)}</label>`).join("")}
+function drawTb(){const h=tagNr(heuteIso());$("tbliste").innerHTML=[...tb].sort((a,b)=>tagNr(b.datum)-tagNr(a.datum)||b.id-a.id).map(e=>{const n=tagNr(e.datum),frei=n+(e.warte||0);return `<details class="tree"><summary><b>${nrTxt(n)} · ${esc(e.name)}</b><span>${e.baeume.length} ${e.baeume.length===1?"Pflanze":"Pflanzen"}</span></summary><div class="body"><p style="margin:0">${esc(e.baeume.map(b=>b.name).join(", "))}</p><p class="hist">${e.liter?`${de(e.liter)} Liter Brühe. `:""}${e.warte?(frei>h?`Wartezeit läuft, Ernte ab ${nrTxt(frei)}.`:`Wartezeit vorbei seit ${nrTxt(frei)}.`):"Keine Wartezeit eingetragen."}</p>${e.notiz?`<p style="margin:8px 0 0;white-space:pre-wrap">${esc(e.notiz)}</p>`:""}<div class="row"><button type="button" class="btn ghost" data-tbdel="${e.id}">Löschen</button></div></div></details>`}).join("")||'<p class="hist">Noch keine Einträge.</p>'}
+$("tbm").innerHTML=MITTEL.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")+'<option value="andere">Anderes Mittel</option>';
+$("tbd").value=heuteIso();
+$("tbf").addEventListener("input",()=>{$("tbinfo").textContent="";tbWarn()});
+$("tbf").addEventListener("submit",ev=>{ev.preventDefault();const e=entwurf(),sag=s=>$("tbinfo").textContent=s;
+  if(!e.datum||!e.name)return sag("Bitte Datum und Mittel angeben.");if(!e.baeume.length)return sag("Bitte mindestens eine Pflanze auswählen.");
+  const neu=[...tb,{id:Math.max(Date.now(),...tb.map(x=>x.id+1)),...e}];
+  try{localStorage.setItem("gj-spritz",JSON.stringify(neu))}catch(x){return sag("Speichern hat nicht geklappt. Der Speicher im Browser ist voll oder gesperrt.")}
+  tb=neu;ev.target.reset();$("tbd").value=heuteIso();tbWarn();drawTb();sag("Eingetragen.")});
+$("tbliste").addEventListener("click",ev=>{const b=ev.target,id=b.dataset.tbdel;if(!id)return;if(b.dataset.sure){tb=tb.filter(e=>String(e.id)!==id);save("gj-spritz",tb);drawTb();tbWarn()}else{b.dataset.sure=1;b.textContent="Wirklich löschen?"}});
+
+function show(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({heute:drawHeute,kalender:drawKal,spritzen:()=>{drawSpritzen();drawTbBaeume();tbWarn();drawTb()},baeume:drawTrees})[tab]();scrollTo(0,0)}
 document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)});
 document.addEventListener("change",e=>{const c=e.target;if(c.matches(".task input")){const k=key(c.dataset.i,c.dataset.y);if(c.checked)done[k]=1;else delete done[k];save("gj-done",done);$("heute").hidden?drawKal():drawHeute()}});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(b){kmon=+b.dataset.m;drawKal()}});

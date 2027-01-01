@@ -125,6 +125,7 @@ var T=[
 ];
 
 // Spritzmittel für den Dosierrechner. ml = Milliliter pro Liter Wasser (null = keine Dosis für Obstbäume).
+// abstand = Mindestabstand in Tagen, max = höchstens so oft pro Jahr (für die Warnungen im Spritztagebuch).
 // pflanzen: "ja" = passt, "etikett" = nur wenn die Kultur auf dem Etikett steht, "nein" = nicht anwenden.
 // Quellen: Etiketten/Produktseiten (Nufarm, Neudorff), AGES-Warndienst, LWG Bayern. Es gilt immer das Etikett der eigenen Packung.
 var MITTEL=[
@@ -132,13 +133,13 @@ var MITTEL=[
  pflanzen:{Apfel:"ja",Birne:"ja",Zwetschke:"ja",Kirsche:"ja",Marille:"ja",Pfirsich:"ja",Holler:"etikett","Pfaffenhütchen":"etikett"},
  wann:"Vom Knospenschwellen bis zum Mausohrstadium, hier meist Mitte März bis Mitte April. Sind die Blättchen schon entfaltet, nicht mehr spritzen, sonst nehmen sie Schaden.",
  punkte:["20 ml pro Liter (2 %) gilt für Mittel wie Promanal Neu. Steht auf deiner Packung etwas anderes, den Wert oben ändern.","Nur bei trockenem, frostfreiem Wetter. Öl wirkt durch Ersticken: Stamm, Äste und Knospen rundum tropfnass spritzen.","Anzahl der Anwendungen laut Packung, oft nur eine."]},
-{id:"neem",name:"NeemAzal-T/S",ml:3,saison:"neem",tmin:8,
+{id:"neem",name:"NeemAzal-T/S",ml:3,abstand:10,max:4,saison:"neem",tmin:8,
  pflanzen:{Apfel:"ja",Birne:"nein",Zwetschke:"etikett",Kirsche:"etikett",Marille:"etikett",Pfirsich:"etikett",Holler:"etikett","Pfaffenhütchen":"etikett"},
  nein:"Nicht an Birne anwenden. Conference gehört zu den empfindlichen Sorten und bekommt schon durch Abdrift Blattschäden. Der Hersteller rät bei Birnen generell ab, also auch Boscs Flaschenbirne auslassen.",
  wann:"Bei den ersten Läusen, bevor sich die Blätter einrollen. Beim Apfel spätestens bis Ende der Blüte.",
  punkte:["Abstand mindestens 10 Tage, höchstens 4 Anwendungen.","Zu Captan- und Delan-Mitteln beim Apfel mindestens 5 Tage Abstand halten (Gala und Braeburn 21 Tage).","Auf Abdrift achten: nicht spritzen, wenn der Wind zu den Birnen weht.","Nicht bienengefährlich (B4), trotzdem besser abends spritzen, wenn keine Bienen fliegen.","Wirkt langsam: Die Läuse hören auf zu fressen, fallen aber nicht sofort ab."]},
 {id:"sunspray",name:"Sunspray 11E",ml:null,
  pflanzen:{},
- nein:"Keine Dosis für Obstbäume. Auf dem Etikett steht nur „Zusatz zu Spritzbrühen“ für Blattherbizide im Feldbau (3 Liter pro Hektar), ohne Pflanzenschutzmittel-Registernummer. Für die Austriebsspritzung ein zugelassenes Paraffinölmittel nehmen oder bei der Plattner-Mühle nach einer Zulassung für Obst fragen.",
+ nein:"Keine Dosis für Obstbäume. Auf dem Etikett steht nur „Zusatz zu Spritzbrühen“ für Blattherbizide im Feldbau (3 Liter pro Hektar), ohne Pflanzenschutzmittel-Registernummer. Laut Plattner-Mühle anscheinend gleichwertig mit anderen Ölpräparaten, eine Zulassung für Obst ist damit aber nicht belegt. Achtung: Die 20 ml pro Liter vom Austriebsspritzmittel nicht übernehmen, denn der Ölgehalt kann deutlich höher sein. Erst Registernummer und Dosis für Obst schriftlich geben lassen.",
  wann:"Für Obstbäume keine Angabe auf dem Etikett.",punkte:[]}
 ];
