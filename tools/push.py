@@ -22,6 +22,9 @@ def main():
     ref, rows = gw.vorhersage()
     hist = gw.rueckblick()
     E = gw.analysiere(rows, hist, heute)
+    # Die Nachricht weiß nicht, ob schon gegossen wurde: nur Mo, Mi und Fr ans Gießen erinnern.
+    if heute.weekday() not in (0, 2, 4):
+        E = [e for e in E if e[1] != "Gießen"]
     wichtig = [e for e in E if e[0] in ("warn", "tun")]
     # Nur melden, wenn es etwas zu tun gibt, oder am Monatsersten als Erinnerung.
     if not wichtig and heute.day != 1:

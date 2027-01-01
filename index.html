@@ -101,6 +101,11 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
   <h2>Empfehlungen</h2>
   <div id="recs"><p class="hist">Wetter wird geladen …</p></div>
   <p class="hist" id="stand"></p>
+  <div id="giess" hidden>
+    <h2>Gießen</h2>
+    <div id="gliste"></div>
+    <label class="sim">Boden <select id="boden"><option value="0.7">eher sandig</option><option value="1">mittel</option><option value="1.3">eher lehmig</option></select></label>
+  </div>
   <h2 id="mtitle">Diesen Monat</h2>
   <div class="prog"><i id="mprog"></i></div>
   <div id="mtasks"></div>
@@ -177,18 +182,20 @@ const ORT={lat:48.258,lon:15.764};
 const API="https://dataset.api.hub.geosphere.at/v1/timeseries";
 const lokal=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const zLokal=ts=>lokal.format(new Date(ts)).replace(" ","T");
-async function hole(url){const r=await fetch(url);if(!r.ok)throw new Error("GeoSphere "+r.status);return r.json()}
+async function hole(url){const r=await fetch(url,{signal:AbortSignal.timeout(9e4)});if(!r.ok)throw new Error("GeoSphere "+r.status);return r.json()}
 async function ladeWetter(){
   const ll=`lat_lon=${ORT.lat},${ORT.lon}`;
-  const ende=new Date();ende.setUTCMinutes(0,0,0);const start=new Date(ende-7*864e5);
+  const ende=new Date();ende.setUTCMinutes(0,0,0);const start=new Date(ende-30*864e5);
   const iso=d=>d.toISOString().slice(0,16);
   const [v,h]=await Promise.all([
     hole(`${API}/forecast/nwp-v2-1h-1km?parameters=2t,tp,10u,10v,10fg,2r,sf,tcc&${ll}`),
     hole(`${API}/historical/inca-v1-1h-1km?parameters=RR,T2M&${ll}&start=${iso(start)}&end=${iso(ende)}`)]);
   const p=v.features[0].properties.parameters,g=(k,i)=>p[k].data[i],jetzt=Date.now()-36e5;
   const rows=v.timestamps.map((ts,i)=>({ms:+new Date(ts),z:zLokal(ts),t:g("2t",i),r:g("tp",i)||0,w:Math.hypot(g("10u",i)||0,g("10v",i)||0),b:g("10fg",i)||0,s:g("sf",i)||0,c:g("tcc",i)})).filter(r=>r.ms>=jetzt&&r.t!=null);
-  const q=h.features[0].properties.parameters,rr=q.RR.data.map(x=>x||0),tt=q.T2M.data.filter(x=>x!=null);
-  const wx={ref:v.reference_time,geladen:new Date().toISOString(),hist:{regen_7t:rr.reduce((a,b)=>a+b,0),tmin_7t:Math.min(...tt),tmax_7t:Math.max(...tt)},rows};
+  const q=h.features[0].properties.parameters,alle=q.RR.data.map(x=>x||0),rr=alle.slice(-168),tt=q.T2M.data.slice(-168).filter(x=>x!=null),je={};
+  h.timestamps.forEach((ts,i)=>{(je[zLokal(ts).slice(0,10)]??=[]).push([alle[i],q.T2M.data[i]])});
+  const tage=Object.entries(je).slice(1).map(([d,w])=>{const t=w.map(x=>x[1]).filter(x=>x!=null);return{d,r:w.reduce((s,x)=>s+x[0],0),n:Math.min(...t),x:Math.max(...t)}}).filter(t=>isFinite(t.n));
+  const wx={ref:v.reference_time,geladen:new Date().toISOString(),hist:{regen_7t:rr.reduce((a,b)=>a+b,0),tmin_7t:Math.min(...tt),tmax_7t:Math.max(...tt),tage},rows};
   try{localStorage.setItem("gj-wx",JSON.stringify(wx))}catch(e){}
   return wx;
 }
@@ -198,15 +205,14 @@ async function ladeWetter(){
 async function wetter(){
   let wx=null;
   try{const r=await fetch("wetter.json",{cache:"no-store"});if(r.ok)wx=await r.json()}catch(e){}
-  const alter=wx?(Date.now()-new Date(wx.geladen||wx.ref))/36e5:99;
+  const alter=wx&&wx.hist.tage?(Date.now()-new Date(wx.geladen||wx.ref))/36e5:99;
   if(wx&&alter<8){try{localStorage.setItem("gj-wx",JSON.stringify(wx))}catch(e){}return {wx,alt:false}}
   try{return {wx:await ladeWetter(),alt:false}}
   catch(e){const w=wx||JSON.parse(localStorage.getItem("gj-wx")||"null");if(w)return {wx:w,alt:true};throw e}
 }
 
 (async()=>{
-let WX,ALT=false;
-try{({wx:WX,alt:ALT}=await wetter())}catch(e){document.getElementById("recs").innerHTML='<div class="rec warn"><b>Wetter nicht erreichbar</b><p>GeoSphere Austria antwortet gerade nicht. Bitte später neu öffnen. Der Kalender unten funktioniert trotzdem.</p></div>';WX={ref:new Date().toISOString(),hist:{regen_7t:0,tmin_7t:0,tmax_7t:0},rows:[]}}
+let WX={hist:null,rows:[]},ALT=false,LADEN=true;
 const SAISON={kraeusel_f:[[2,15],[4,15]],kraeusel_h:[[10,20],[11,30]],oel:[[3,10],[4,25]],neem:[[4,1],[5,15]],winterschnitt:[[1,15],[3,31]],pflanzschnitt:[[3,1],[4,10]],pfirsichschnitt:[[3,25],[4,30]],stein_sommer:[[7,1],[8,31]],bl_frost:[[3,10],[5,15]],monilia:[[3,20],[5,10]],giessen:[[4,1],[10,15]],winter:[[11,15],[3,15]],spritzen:[[3,1],[9,30]]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -214,10 +220,14 @@ const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-// Wetter vorbereiten
-const R=WX.rows.filter(r=>new Date(r.z)>=Date.now()-36e5).map(r=>({d:r.z.slice(0,10),h:+r.z.slice(11,13),t:r.t,r:r.r||0,w:r.w,b:r.b||0,s:r.s||0,c:r.c}));
+// Wetter vorbereiten. Die App ist sofort bedienbar, das Wetter kommt nach.
+let R=[],days=[],nachtMin={};
+function setzeWetter(wx,alt){WX=wx;ALT=alt;
+  R=wx.rows.filter(r=>new Date(r.z)>=Date.now()-36e5).map(r=>({d:r.z.slice(0,10),h:+r.z.slice(11,13),t:r.t,r:r.r||0,w:r.w,b:r.b||0,s:r.s||0,c:r.c}));
+  days=[...new Set(R.map(r=>r.d))];nachtMin={};
+  days.forEach(d=>{const n=byDay(d).filter(r=>r.h<=8||r.h>=20).map(r=>r.t);if(n.length)nachtMin[d]=Math.min(...n)});
+  $("stand").textContent=R.length?`Vorhersage GeoSphere Austria, Lauf ${new Date(wx.ref).toLocaleString("de-AT",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}`+(alt?" (letzter gespeicherter Stand, gerade offline)":""):""}
 const wd=d=>{const x=new Date(d+"T12:00");return WD[x.getDay()]+" "+d.slice(8,10)+"."+d.slice(5,7)+"."};
-const days=[...new Set(R.map(r=>r.d))];
 const byDay=d=>R.filter(r=>r.d===d);
 
 function inS(tag,n){const [[m1,d1],[m2,d2]]=SAISON[n],x=tag.m*100+tag.d,a=m1*100+d1,b=m2*100+d2;return a<=b?x>=a&&x<=b:x>=a||x<=b}
@@ -225,10 +235,10 @@ const nach=(i,n)=>R.slice(i,i+n).reduce((s,r)=>s+r.r,0);
 function fenster(ok,min=2){const out=[];let cur=[];R.forEach((r,i)=>{if(r.h>=7&&r.h<=19&&ok(i))cur.push(i);else{if(cur.length)out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out.filter(c=>c.length>=min)}
 const txtF=(bs,n=3)=>bs.slice(0,n).map(b=>`${wd(R[b[0]].d)} ${R[b[0]].h}–${R[b.at(-1)].h+1} Uhr`).join(", ");
 const spritzOk=(i,tmin=5,tmax=25,n=6)=>{const r=R[i];return r.r<0.1&&r.w<3&&r.b<7&&r.t>=tmin&&r.t<=tmax&&nach(i,n)<0.5};
-const nachtMin={};days.forEach(d=>{const n=byDay(d).filter(r=>r.h<=8||r.h>=20).map(r=>r.t);if(n.length)nachtMin[d]=Math.min(...n)});
 function schnittTage(n,tmin=-5){return days.filter(d=>{const rs=byDay(d).filter(r=>r.h>=8&&r.h<=16);if(rs.length<6)return false;const i0=R.indexOf(rs[0]);if(i0+n>R.length)return false;return Math.min(...rs.map(r=>r.t))>tmin&&rs.reduce((s,r)=>s+r.r,0)<0.3&&nach(i0,n)<1})}
 
 function analysiere(tag){
+  if(!R.length)return LADEN?[["info","Wetter wird geladen …","Das kann bis zu einer Minute dauern. Alles andere funktioniert schon."]]:[["warn","Wetter nicht erreichbar","GeoSphere Austria antwortet gerade nicht. Bitte später neu öffnen. Kalender, Spritzen und Bäume funktionieren trotzdem."]];
   const E=[],H=WX.hist,regen=R.reduce((s,r)=>s+r.r,0);
   if(inS(tag,"kraeusel_f")||inS(tag,"kraeusel_h")){
     const f=fenster(i=>spritzOk(i,3,25,6)),inf=R.findIndex(r=>r.r>=0.5&&r.t>=7);
@@ -245,8 +255,8 @@ function analysiere(tag){
   if(st.length){const g=schnittTage(36,0);E.push([g.length?"tun":"info",st.join(" · "),g.length?`Gut, weil danach 1½ Tage trocken: ${g.map(wd).join(", ")}`:"Lieber warten: Regen kurz nach dem Schnitt fördert Pilzinfektionen und Gummifluss."])}
   if(inS(tag,"bl_frost"))Object.entries(nachtMin).forEach(([d,t])=>{if(t<=-1)E.push(["warn",`Frostwarnung Nacht auf ${wd(d)}`,`Bis ${t.toFixed(1)} °C. Blühende Marillen und Pfirsiche mit Vlies abdecken. Ab −2 °C auch Kirsche und Birne.`]);else if(t<=1)E.push(["info",`Knapp über Null: ${wd(d)}`,`Bis ${t.toFixed(1)} °C, in Mulden kälter. Vlies bereitlegen.`])});
   if(inS(tag,"monilia")&&(regen>=2||H.regen_7t>=5))E.push(["tun","Monilia-Spitzendürre",`Nasse Blütezeit (angesagt ${regen.toFixed(0)} mm, letzte 7 Tage ${H.regen_7t.toFixed(0)} mm). Welkende Triebspitzen an Marille, Kirsche, Pfirsich ins Gesunde schneiden.`]);
-  if(inS(tag,"giessen")&&H.regen_7t<10&&regen<5)E.push(["tun","Jungbäume gießen",`Letzte 7 Tage nur ${H.regen_7t.toFixed(0)} mm Regen. 20–40 l pro Baum.`]);
   if(inS(tag,"winter")){const tm=Math.min(...Object.values(nachtMin));if(tm<=-10)E.push(["warn","Rosmarin schützen",`Kahlfrost bis ${tm.toFixed(0)} °C: Vlies oder Reisig.`]);if(tm<=-5&&R.some(r=>r.t>3&&(r.c??100)<30))E.push(["tun","Weißanstrich kontrollieren","Sonne und starker Nachtfrost: Gefahr von Frostrissen."]);const sn=R.reduce((s,r)=>s+r.s,0);if(sn>=5)E.push(["tun","Schneelast",`Rund ${sn.toFixed(0)} cm Neuschnee möglich: von jungen Kronen abschütteln.`])}
+  if(!E.length&&inS(tag,"giessen")&&giessen(tag).some(x=>x.z==="tun"))E.push(["tun","Heute nur gießen","Was Wasser braucht, steht gleich darunter."]);
   if(!E.length)E.push(["info","Nichts Dringendes","Für die nächsten 2½ Tage gibt es keine wetterabhängige Arbeit."]);
   return E.sort((a,b)=>["warn","tun","info"].indexOf(a[0])-["warn","tun","info"].indexOf(b[0]));
 }
@@ -260,11 +270,37 @@ const key=(i,y)=>y+":"+i;
 function taskHTML(i,y){const t=T[i],dn=!!done[key(i,y)];return `<label class="task${dn?" done":""}"><input type="checkbox" data-i="${i}" data-y="${y}" ${dn?"checked":""}><span><b>${esc(t[3])}</b><p>${esc(t[4])}</p><span class="tags"><span class="k" style="background:${CATS[t[1]][1]}">${CATS[t[1]][0]}</span>${t[2].map(g=>`<span>${esc(g)}</span>`).join("")}</span></span></label>`}
 function list(m,y,el,prog){const ids=T.map((t,i)=>i).filter(i=>T[i][0].includes(m));ids.sort((a,b)=>!!done[key(a,y)]-!!done[key(b,y)]);$(el).innerHTML=ids.map(i=>taskHTML(i,y)).join("")||'<p class="hist">Nichts geplant.</p>';const n=ids.filter(i=>done[key(i,y)]).length;$(prog).style.width=(ids.length?n/ids.length*100:0)+"%";return [n,ids.length]}
 
+// Gießen: Wasserbilanz aus Verdunstung und Regen der letzten 30 Tage. Gleiche Rechnung wie in tools/gartenwetter.py.
+let gg=load("gj-giess",{});
+function verdunstung(tag,tmin,tmax){const [y,m,d]=tag.split("-").map(Number),j=(Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5,b=ORT.lat*Math.PI/180,dekl=0.409*Math.sin(2*Math.PI*j/365-1.39),ws=Math.acos(-Math.tan(b)*Math.tan(dekl));
+  const ra=37.586*(1+0.033*Math.cos(2*Math.PI*j/365))*(ws*Math.sin(b)*Math.sin(dekl)+Math.cos(b)*Math.cos(dekl)*Math.sin(ws));
+  return Math.max(0,0.0023*0.408*ra*((tmin+tmax)/2+17.8)*Math.sqrt(Math.max(0,tmax-tmin)))}
+function giessen(tag){
+  const tage=WX.hist?.tage||[],heute=heuteIso(),boden=+load("gj-boden",1)||1,kommt=R.reduce((s,r)=>s+r.r,0);
+  return GIESSEN.map(g=>{
+    const namen=g.alter?trees.filter(t=>t.jahr&&tag.y-t.jahr>=g.alter[0]&&tag.y-t.jahr<=g.alter[1]).map(t=>`${t.art} ${t.sorte}`):[g.pflanzen];
+    const zuletzt=(gg[g.id]||[]).at(-1)||"",s=g.schwelle*boden;let d=0;
+    tage.forEach(t=>{if(t.d<=zuletzt){d=0;return}d=Math.max(0,Math.min(1.5*s,d+(t.d<heute?g.kc*verdunstung(t.d,t.n,t.x):0))-(t.r>=2?t.r:0))});
+    const voll=tage.filter(t=>t.d<heute).slice(-3),pro=g.kc*voll.reduce((x,t)=>x+verdunstung(t.d,t.n,t.x),0)/(voll.length||1);
+    const z=d<s?"ok":d-kommt<s*0.6?"warten":"tun",rest=Math.max(1,Math.ceil((s-d+kommt)/Math.max(pro,0.3)));
+    return {g,namen,zuletzt,z,rest}}).filter(x=>x.namen.length)}
+function drawGiessen(tag){
+  const an=inS(tag,"giessen");$("giess").hidden=!an;if(!an)return;
+  $("boden").value=String(load("gj-boden",1));
+  if(!WX.hist?.tage||!R.length){$("gliste").innerHTML=LADEN?'<p class="hist">Wetter wird geladen …</p>':'<p class="hist">Für die Gießempfehlung fehlen gerade Wetterdaten. Bitte später noch einmal öffnen.</p>';return}
+  const heiss=Math.max(...R.map(r=>r.t))>=28,heute=heuteIso(),rang={tun:0,warten:1,ok:2};
+  $("gliste").innerHTML=giessen(tag).sort((a,b)=>rang[a.z]-rang[b.z]).map(({g,namen,zuletzt,z,rest})=>{
+    const text=z==="tun"?`Jetzt gießen: ${g.menge}.${heiss?" Es wird heiß, am besten früh am Morgen.":""}`:z==="warten"?"Trocken, aber es ist genug Regen angesagt. Noch abwarten.":`Genug Wasser. Voraussichtlich wieder ${rest>10?"in mehr als 10 Tagen":rest===1?"morgen":`in etwa ${rest} Tagen`}.`;
+    return `<div class="rec ${z==="tun"?"tun":""}"><b>${esc(g.name)}</b><p>${esc(text)}</p><p class="hist" style="font-size:14px">${esc(namen.join(", "))}${zuletzt?` · zuletzt gegossen ${zuletzt===heute?"heute":"am "+nrTxt(tagNr(zuletzt))}`:""}</p><div class="row">${zuletzt===heute?`<button type="button" class="btn ghost" data-gzur="${g.id}">Rückgängig</button>`:`<button type="button" class="btn${z==="tun"?"":" ghost"}" data-gg="${g.id}">Gegossen</button>`}</div></div>`}).join("")}
+$("gliste").addEventListener("click",e=>{const a=e.target.dataset.gg,z=e.target.dataset.gzur;if(a)gg[a]=[...(gg[a]||[]),heuteIso()].slice(-10);else if(z)gg[z]=(gg[z]||[]).slice(0,-1);else return;save("gj-giess",gg);drawGiessen(tagObj())});
+$("boden").addEventListener("change",e=>{save("gj-boden",+e.target.value);drawGiessen(tagObj())});
+
 function drawHeute(){
   const tg=tagObj();
   $("wx").innerHTML=days.map(d=>{const rs=byDay(d),tn=Math.min(...rs.map(r=>r.t)),tx=Math.max(...rs.map(r=>r.t)),rr=rs.reduce((s,r)=>s+r.r,0),b=Math.max(...rs.map(r=>r.b));return `<div class="day"><b>${wd(d)}</b><div class="t">${tx.toFixed(0)}° <span style="font-size:16px;color:var(--mut)">/ ${tn.toFixed(0)}°</span></div><small>${rr.toFixed(1)} mm Regen<br>Böen ${(b*3.6).toFixed(0)} km/h</small></div>`}).join("");
-  $("hist").textContent=`Letzte 7 Tage: ${WX.hist.regen_7t.toFixed(1)} mm Regen, ${WX.hist.tmin_7t.toFixed(0)} bis ${WX.hist.tmax_7t.toFixed(0)} °C`;
+  $("hist").textContent=!WX.hist?"":`Letzte 7 Tage: ${WX.hist.regen_7t.toFixed(1)} mm Regen, ${WX.hist.tmin_7t.toFixed(0)} bis ${WX.hist.tmax_7t.toFixed(0)} °C`;
   $("recs").innerHTML=[...warteRecs(),...analysiere(tg)].map(([s,t,x])=>`<div class="rec ${s}"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("");
+  drawGiessen(tg);
   const [n,all]=list(tg.m,tg.y,"mtasks","mprog");
   $("mtitle").textContent=`${M[tg.m-1]}${sim?" (Test)":""}: ${n} von ${all} erledigt`;
   $("sub").textContent=`Pönning · Kapelln · ${today.toLocaleDateString("de-AT",{weekday:"long",day:"numeric",month:"long"})}`;
@@ -288,7 +324,7 @@ const mittel=()=>MITTEL.find(m=>m.id===$("smit").value);
 function waehleMittel(){const m=mittel(),ok=m.ml!=null;$("spfl-l").hidden=$("smenge").hidden=!ok;$("spfl-l").style.display=$("smenge").style.display=ok?"":"none";$("spfl").innerHTML=Object.keys(m.pflanzen).map(p=>`<option>${esc(p)}</option>`).join("");$("sml").value=ok?de(m.ml):"";$("sml").readOnly=!m.aendern;drawSpritzen()}
 function zeitpunkt(m){
   if(!inS(tagObj(),m.saison)){const [[m1,d1],[m2,d2]]=SAISON[m.saison];return ["info","Jetzt nicht die Zeit",`Richtwert für deinen Garten: ${d1}. ${M[m1-1]} bis ${d2}. ${M[m2-1]}. ${m.wann}`]}
-  if(!R.length)return ["info","Kein Wetter geladen",m.wann];
+  if(!R.length)return ["info",LADEN?"Wetter wird geladen …":"Kein Wetter geladen",m.wann];
   const fr=Math.min(...Object.values(nachtMin));if(m.frostfrei&&fr<0)return ["info","Noch warten",`Nachtfrost bis ${fr.toFixed(0)} °C angesagt. ${m.wann}`];
   const f=fenster(i=>spritzOk(i,m.tmin));return f.length?["tun","Gutes Wetterfenster",`${txtF(f)}. ${m.wann}`]:["info","Gerade kein gutes Wetter",`In den nächsten 2½ Tagen zu kühl, nass oder windig. ${m.wann}`]}
 function drawSpritzen(){
@@ -345,9 +381,10 @@ $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 $("trees").addEventListener("input",e=>{const id=e.target.dataset.id;const t=trees.find(x=>x.id===id);if(t){t.notiz=e.target.value;save("gj-trees",trees)}});
 $("trees").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;const b=e.target;if(b.dataset.sure){trees=trees.filter(t=>t.id!==id);save("gj-trees",trees);drawTrees()}else{b.dataset.sure=1;b.textContent="Wirklich entfernen?"}});
 $("addf").addEventListener("submit",e=>{e.preventDefault();trees.push({id:"u"+Date.now(),art:$("nart").value,sorte:$("nsorte").value.trim(),jahr:+$("njahr").value||"",form:$("nform").value,notiz:""});save("gj-trees",trees);e.target.reset();drawTrees()});
-$("stand").textContent=WX.rows.length?`Vorhersage GeoSphere Austria, Lauf ${new Date(WX.ref).toLocaleString("de-AT",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}`+(ALT?" (letzter gespeicherter Stand, gerade offline)":""):"";
-//addEventListener("claude:export",e=>e.detail.setRows("#ktasks",T.map((t,i)=>({Monate:t[0].map(m=>M[m-1]).join(", "),Aufgabe:t[3],Kategorie:CATS[t[1]][0],Pflanzen:t[2].join(", "),Details:t[4]}))));
 drawHeute();
+wetter().then(({wx,alt})=>{LADEN=false;setzeWetter(wx,alt)},()=>{LADEN=false}).then(()=>{if(!$("heute").hidden)drawHeute();else if(!$("spritzen").hidden)drawSpritzen()});
+// Am nächsten Tag neu laden, wenn die App offen geblieben ist (nicht mitten in einem Tagebuch-Eintrag).
+document.addEventListener("visibilitychange",()=>{const n=new Date();if(!document.hidden&&n.toDateString()!==today.toDateString()&&!$("tbt").value&&!document.querySelector("#tbb input:checked"))location.reload()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
