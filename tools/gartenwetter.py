@@ -226,7 +226,7 @@ def analysiere(rows, hist, heute: date):
 
     elif in_saison(heute, "spritzen_allg"):
         f = fenster(rows, lambda i: spritz_ok(i))
-        E.append(("info", "Spritzfenster allgemein",
+        E.append(("info", "Spritzfenster",
                   f"Trocken, windstill, 6 h kein Regen danach: {text_fenster(rows, f)}." if f else "Kein gutes Spritzfenster in den nächsten 2½ Tagen."))
 
     if in_saison(heute, "neem"):
