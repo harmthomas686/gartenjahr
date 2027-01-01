@@ -143,3 +143,15 @@ var MITTEL=[
  nein:"Keine Dosis für Obstbäume. Auf dem Etikett steht nur „Zusatz zu Spritzbrühen“ für Blattherbizide im Feldbau (3 Liter pro Hektar), ohne Pflanzenschutzmittel-Registernummer. Laut Plattner-Mühle anscheinend gleichwertig mit anderen Ölpräparaten, eine Zulassung für Obst ist damit aber nicht belegt. Achtung: Die 20 ml pro Liter vom Austriebsspritzmittel nicht übernehmen, denn der Ölgehalt kann deutlich höher sein. Erst Registernummer und Dosis für Obst schriftlich geben lassen.",
  wann:"Für Obstbäume keine Angabe auf dem Etikett.",punkte:[]}
 ];
+
+// Gießregeln für die Wasserbilanz (Verdunstung minus Regen). Werte sind Richtwerte für mittelschweren Boden.
+// schwelle = Wasserdefizit in mm, ab dem gegossen wird · kc = Wasserbedarf im Vergleich zu Rasen · alter = Standjahre der Bäume von–bis
+// Muss gültiges JSON bleiben, tools/gartenwetter.py liest den Block mit.
+var GIESSEN=[
+{"id":"jung","name":"Frisch gepflanzte Bäume","alter":[0,1],"schwelle":22,"kc":0.8,"menge":"20–40 Liter pro Baum, langsam und durchdringend"},
+{"id":"mittel","name":"Bäume im 3. bis 5. Jahr","alter":[2,4],"schwelle":45,"kc":0.8,"menge":"40–60 Liter pro Baum"},
+{"id":"alt","name":"Eingewachsene Bäume","alter":[5,999],"schwelle":80,"kc":0.9,"menge":"80–100 Liter pro Baum im Bereich der Kronentraufe, nur bei starker Dürre nötig"},
+{"id":"beeren","name":"Beeren und Erdbeeren","pflanzen":"Himbeeren, Brombeeren, Ribisel, Stachelbeeren, Erdbeeren","schwelle":14,"kc":0.8,"menge":"10–15 Liter pro m², am Boden und nicht über die Blätter"},
+{"id":"eiben","name":"Junge Eiben","pflanzen":"Eibenreihe","schwelle":20,"kc":0.7,"menge":"etwa 10 Liter pro Pflanze, keine Staunässe"},
+{"id":"kraeuter","name":"Rosmarin und Thymian","pflanzen":"Die Minze braucht öfter Wasser","schwelle":40,"kc":0.5,"menge":"etwa 5 Liter pro Pflanze, dazwischen abtrocknen lassen"}
+];

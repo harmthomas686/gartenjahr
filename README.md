@@ -7,9 +7,9 @@ für Spritzen, Schnitt, Frost und Gießen (GeoSphere Austria) und eine tägliche
 
 | Datei | Wofür |
 |---|---|
-| `index.html` | Die App: Heute (Wetter + Empfehlungen + Arbeiten), Kalender, Spritzen (Dosierrechner und Spritztagebuch), Bäume |
+| `index.html` | Die App: Heute (Wetter + Empfehlungen + Gießen + Arbeiten), Kalender, Spritzen (Dosierrechner und Spritztagebuch), Bäume |
 | `pflegekalender.html` | Alle Arbeiten als Übersicht zum Filtern und Drucken |
-| `daten.js` | **Alle Pflanzen, Arbeiten und Spritzmittel** – hier wird ergänzt oder geändert |
+| `daten.js` | **Alle Pflanzen, Arbeiten, Spritzmittel und Gießregeln** – hier wird ergänzt oder geändert |
 | `gartenjahr.ics` | Jährliche Erinnerungen für den Handy-Kalender |
 | `wetter.json` | Wetter-Vorhersage, wird alle 3 Stunden automatisch erneuert |
 | `tools/gartenwetter.py` | Die Wetter-Regeln (auch am Computer aufrufbar) |
@@ -30,7 +30,8 @@ für Spritzen, Schnitt, Frost und Gießen (GeoSphere Austria) und eine tägliche
 4. **Actions einschalten:** Reiter „Actions“ → Workflows erlauben. „Garten-Nachricht“ → „Run workflow“ zum Testen.
 
 Die Nachricht kommt jeden Morgen um ca. 6:37 (Sommerzeit 7:37), aber nur wenn es etwas zu tun gibt,
-und am Monatsersten als Erinnerung.
+und am Monatsersten als Erinnerung. Ans Gießen erinnert sie nur Montag, Mittwoch und Freitag,
+weil sie den Knopf „Gegossen“ in der App nicht kennt.
 
 ## Kosten
 

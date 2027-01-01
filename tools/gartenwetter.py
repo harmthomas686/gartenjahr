@@ -12,7 +12,7 @@ Aufruf:
   python3 gartenwetter.py --json       # zusätzlich maschinenlesbar
 Nur Python-Standardbibliothek.
 """
-import argparse, json, math, sys, urllib.request, urllib.parse
+import argparse, json, math, os, re, sys, urllib.request, urllib.parse
 from datetime import datetime, date, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -71,7 +71,7 @@ def vorhersage():
     return d.get("reference_time"), rows
 
 
-def rueckblick(tage=7):
+def rueckblick(tage=30):
     ende = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     start = ende - timedelta(days=tage)
     q = urllib.parse.urlencode({"parameters": "RR,T2M", "lat_lon": f"{LAT},{LON}",
@@ -80,7 +80,63 @@ def rueckblick(tage=7):
     p = d["features"][0]["properties"]["parameters"]
     rr = [x or 0.0 for x in p["RR"]["data"]]
     tt = [x for x in p["T2M"]["data"] if x is not None]
-    return dict(regen_7t=round(sum(rr), 1), tmin_7t=min(tt) if tt else None, tmax_7t=max(tt) if tt else None)
+    # Tageswerte (Ortszeit) für die Wasserbilanz beim Gießen; der erste, unvollständige Tag fällt weg.
+    je_tag = {}
+    for ts, r, t in zip(d["timestamps"], rr, p["T2M"]["data"]):
+        je_tag.setdefault(datetime.fromisoformat(ts).astimezone(TZ).date().isoformat(), []).append((r, t))
+    tageswerte = []
+    for tg, w in list(je_tag.items())[1:]:
+        temp = [t for _, t in w if t is not None]
+        if temp:
+            tageswerte.append(dict(d=tg, r=round(sum(r for r, _ in w), 1), n=min(temp), x=max(temp)))
+    rr, tt = rr[-168:], [x for x in p["T2M"]["data"][-168:] if x is not None]
+    return dict(regen_7t=round(sum(rr), 1), tmin_7t=min(tt) if tt else None, tmax_7t=max(tt) if tt else None,
+                tage=tageswerte)
+
+
+# ---- Gießen: Wasserbilanz. Gleiche Rechnung wie in index.html, Regeln stehen in daten.js.
+def daten(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "daten.js"), encoding="utf-8") as f:
+        return json.loads(re.search(r"^var " + name + r"=(\[.*?\n?\]);$", f.read(), re.S | re.M).group(1))
+
+
+def verdunstung(tag: str, tmin: float, tmax: float) -> float:
+    """Referenzverdunstung in mm pro Tag nach Hargreaves, aus Temperatur und Sonnenstand."""
+    j = date.fromisoformat(tag).timetuple().tm_yday
+    b = math.radians(LAT)
+    dekl = 0.409 * math.sin(2 * math.pi * j / 365 - 1.39)
+    ws = math.acos(-math.tan(b) * math.tan(dekl))
+    ra = 37.586 * (1 + 0.033 * math.cos(2 * math.pi * j / 365)) * (
+        ws * math.sin(b) * math.sin(dekl) + math.cos(b) * math.cos(dekl) * math.sin(ws))
+    return max(0.0, 0.0023 * 0.408 * ra * ((tmin + tmax) / 2 + 17.8) * math.sqrt(max(0.0, tmax - tmin)))
+
+
+def defizit(tageswerte, kc, heute: str, schwelle):
+    # Mehr als das 1,5-Fache der Schwelle kann der Wurzelraum nicht austrocknen. So zählt ein kräftiger Regen voll.
+    d = 0.0
+    for t in tageswerte:
+        regen = t["r"] if t["r"] >= 2 else 0.0  # Regen unter 2 mm erreicht die Wurzeln kaum
+        d = min(1.5 * schwelle, d + (kc * verdunstung(t["d"], t["n"], t["x"]) if t["d"] < heute else 0.0))
+        d = max(0.0, d - regen)
+    return d
+
+
+def giessen(rows, hist, heute: date):
+    """Liefert (gruppe, pflanzen, zustand) mit zustand "tun", "warten" oder "ok"."""
+    kommt = sum(r["regen"] for r in rows)
+    out = []
+    for g in daten("GIESSEN"):
+        if "alter" in g:
+            a, b = g["alter"]
+            namen = [f"{t[0]} {t[1]}" for t in daten("TREES") if a <= heute.year - t[2] <= b]
+            if not namen:
+                continue
+        else:
+            namen = [g["pflanzen"]]
+        d = defizit(hist["tage"], g["kc"], datetime.now(TZ).date().isoformat(), g["schwelle"])
+        z = "ok" if d < g["schwelle"] else "warten" if d - kommt < g["schwelle"] * 0.6 else "tun"
+        out.append((g, namen, z))
+    return out
 
 
 def fmt_h(t):
@@ -228,9 +284,12 @@ def analysiere(rows, hist, heute: date):
     # ---- Gießen
     if in_saison(heute, "giessen"):
         tmax = max(r["temp"] for r in rows)
-        if hist["regen_7t"] < 10 and regen_ges < 5:
-            E.append(("tun", "Jungbäume gießen",
-                      f"Letzte 7 Tage nur {hist['regen_7t']:.0f} mm Regen, angesagt {regen_ges:.0f} mm. 20–40 l pro Baum (Bäume 2024 und 2026)" + (", bei Hitze am Morgen." if tmax >= 28 else ".")))
+        faellig = [g for g, _, z in giessen(rows, hist, heute) if z == "tun"]
+        if faellig:
+            E.append(("tun", "Gießen",
+                      " ".join(f"{g['name']}: {g['menge']}." for g in faellig)
+                      + (" Es wird heiß: am besten früh am Morgen." if tmax >= 28 else "")
+                      + " Schon gegossen? Dann gilt die Anzeige in der App."))
 
     # ---- Winter
     if in_saison(heute, "winter"):
