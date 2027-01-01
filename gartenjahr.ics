@@ -9,7 +9,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270101T090000
 DTEND:20270101T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten Jänner (10)
+SUMMARY:🌳 Gartenarbeiten Jänner (9)
 DESCRIPTION:• Weißanstrich an den Stämmen [Frostschutz\; Pfirsich\, Ma
  rille\, Zwetschke\, Kirsche\, Apfel\, Birne] (läuft weiter)\nKalkanstric
  h schützt vor Frostrissen durch starke Sonne und kalte Nächte. Besonder
@@ -40,23 +40,19 @@ DESCRIPTION:• Weißanstrich an den Stämmen [Frostschutz\; Pfirsich\, Ma
  ite und eine Flanke\, im nächsten Jahr die andere. Bei 50–60 m Länge 
  zusätzlich in Stücke von etwa 15–20 m teilen und jeden Winter nur ein
   Stück stark verjüngen. So bleibt immer genug dichte Hecke für die Vö
- gel. So bleibt die Hecke dicht und Vögeln bleibt Deckung.\n\n• Weiden 
- als Kopfweide verjüngen [Schnitt\; Weiden] (läuft weiter)\nWenn die Sil
- berweide klein bleiben soll: als Kopfweide ziehen und alle 3–5 Jahre al
- le Triebe auf den Kopf zurückschneiden\, in der Saftruhe bei frostfreiem
-  Wetter. Die Ruten eignen sich zum Flechten oder als Rankhilfe.\n\n• Wi
- ldbienen-Nisthilfe reinigen [Pflege & Ernte\; Nützlinge] (läuft weiter)
- \nVon November bis Jänner\, wenn die Bienen als Kokons ruhen. Nistbrette
- r öffnen\, die Kokons der Mauerbienen vorsichtig herauslösen. Zellen mi
- t Schimmel\, Milben (feiner brauner Staub) oder Fliegenmaden entsorgen. B
- retter mit Bürste und heißem Wasser reinigen und gut trocknen\, keine R
- einigungsmittel.\n\n• Bienen-Kokons richtig lagern [Pflege & Ernte\; N
- ützlinge] (läuft weiter)\nKühl (etwa 0–6 °C\, z. B. im Schuppen ode
- r unbeheizten Keller)\, trocken und mäusesicher in einer Schachtel. Nich
- t im warmen Haus\, sonst schlüpfen die Bienen zu früh.
+ gel. So bleibt die Hecke dicht und Vögeln bleibt Deckung.\n\n• Wildbie
+ nen-Nisthilfe reinigen [Pflege & Ernte\; Nützlinge] (läuft weiter)\nVon
+  November bis Jänner\, wenn die Bienen als Kokons ruhen. Nistbretter öf
+ fnen\, die Kokons der Mauerbienen vorsichtig herauslösen. Zellen mit Sch
+ immel\, Milben (feiner brauner Staub) oder Fliegenmaden entsorgen. Brette
+ r mit Bürste und heißem Wasser reinigen und gut trocknen\, keine Reinig
+ ungsmittel.\n\n• Bienen-Kokons richtig lagern [Pflege & Ernte\; Nützli
+ nge] (läuft weiter)\nKühl (etwa 0–6 °C\, z. B. im Schuppen oder unbe
+ heizten Keller)\, trocken und mäusesicher in einer Schachtel. Nicht im w
+ armen Haus\, sonst schlüpfen die Bienen zu früh.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten Jänner (10)
+DESCRIPTION:🌳 Gartenarbeiten Jänner (9)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -126,29 +122,34 @@ DESCRIPTION:• Weißanstrich an den Stämmen [Frostschutz\; Pfirsich\, Ma
  nitt\; Wildrosen]\nAlle 3–4 Jahre die ältesten\, dicken und grauen Tri
  ebe bodennah herausnehmen\, junge kräftige stehen lassen. Stark verkahlt
  e Sträucher können ganz auf 20–30 cm zurückgeschnitten werden\, blü
- hen dann aber ein Jahr lang kaum.\n\n• Silberweide: Formschnitt [Schnit
- t\; Weiden]\nIm Spätwinter vor dem Austrieb. Eine gerade Mitte fördern\
- , konkurrierende Steiltriebe und Triebe am unteren Stamm entfernen\, den 
- Stamm über mehrere Jahre schrittweise aufasten. Ohne Schnitt werden Silb
- erweiden 20 m und höher.\n\n• Weiden als Kopfweide verjüngen [Schnitt
- \; Weiden] (läuft weiter)\nWenn die Silberweide klein bleiben soll: als 
- Kopfweide ziehen und alle 3–5 Jahre alle Triebe auf den Kopf zurücksch
- neiden\, in der Saftruhe bei frostfreiem Wetter. Die Ruten eignen sich zu
- m Flechten oder als Rankhilfe.\n\n• Eiben: Verjüngungsschnitt [Schnitt
- \; Eiben]\nEiben treiben auch aus altem Holz wieder aus. Starken Rücksch
- nitt im Spätwinter vor dem Austrieb machen. Bei großen Hecken auf zwei 
- Jahre verteilen: erst eine Seite\, im Jahr darauf die andere.\n\n• Bien
- en-Kokons richtig lagern [Pflege & Ernte\; Nützlinge] (läuft weiter)\nK
- ühl (etwa 0–6 °C\, z. B. im Schuppen oder unbeheizten Keller)\, trock
- en und mäusesicher in einer Schachtel. Nicht im warmen Haus\, sonst schl
- üpfen die Bienen zu früh.\n\n• Kräuselkrankheit vorbeugen [Pflanzens
- chutz\; Pfirsich]\nSpritzung mit einem zugelassenen Kupfermittel bei Knos
- penschwellen\, meist Ende Februar bis Anfang März. Nach 10–14 Tagen wi
- ederholen. Später wirkt nichts mehr\, der Pilz sitzt dann schon im Blatt
- .\n\n• Brombeeren: Ruten anbinden und Seitentriebe einkürzen [Schnitt\
- ; Brombeeren]\nDie vorjährigen Ruten fächerförmig am Gerüst anbinden.
-  Ihre Seitentriebe auf 2–3 Knospen einkürzen\, daran wachsen die Früc
- hte. Erfrorene Spitzen entfernen.
+ hen dann aber ein Jahr lang kaum.\n\n• Silberweide: mehrstämmig aufbau
+ en [Schnitt\; Weiden]\nIm Spätwinter vor dem Austrieb\, an einem frostfr
+ eien Tag. Einmalig zum Start: den jungen Stamm 5–10 cm über dem Boden 
+ abschneiden („auf den Stock setzen“) und den Pfahl entfernen. Im erst
+ en Sommer alle Triebe wachsen lassen. Im nächsten Spätwinter 4–6 krä
+ ftige\, gut verteilte Triebe behalten\, die möglichst tief und mit Absta
+ nd entspringen\, den Rest bodennah entfernen. So lässt sich bei Befall d
+ urch den Weidenbohrer ein einzelner Trieb ganz herausnehmen.\n\n• Silbe
+ rweide: gestaffelt verjüngen [Schnitt\; Weiden]\nSobald die mehrstämmig
+ e Weide aufgebaut ist: alle 1–2 Jahre den ältesten\, dicksten Trieb bo
+ dennah herausnehmen und einen jungen nachziehen. So bleibt sie klein und 
+ das Holz jung\, das ist für den Weidenbohrer weniger attraktiv. Vorher a
+ uf Vogelnester schauen. Die Ruten eignen sich zum Flechten oder als Rankh
+ ilfe.\n\n• Eiben: Verjüngungsschnitt [Schnitt\; Eiben]\nEiben treiben 
+ auch aus altem Holz wieder aus. Starken Rückschnitt im Spätwinter vor d
+ em Austrieb machen. Bei großen Hecken auf zwei Jahre verteilen: erst ein
+ e Seite\, im Jahr darauf die andere.\n\n• Bienen-Kokons richtig lagern 
+ [Pflege & Ernte\; Nützlinge] (läuft weiter)\nKühl (etwa 0–6 °C\, z.
+  B. im Schuppen oder unbeheizten Keller)\, trocken und mäusesicher in ei
+ ner Schachtel. Nicht im warmen Haus\, sonst schlüpfen die Bienen zu frü
+ h.\n\n• Kräuselkrankheit vorbeugen [Pflanzenschutz\; Pfirsich]\nSpritz
+ ung mit einem zugelassenen Kupfermittel bei Knospenschwellen\, meist Ende
+  Februar bis Anfang März. Nach 10–14 Tagen wiederholen. Später wirkt 
+ nichts mehr\, der Pilz sitzt dann schon im Blatt.\n\n• Brombeeren: Rute
+ n anbinden und Seitentriebe einkürzen [Schnitt\; Brombeeren]\nDie vorjä
+ hrigen Ruten fächerförmig am Gerüst anbinden. Ihre Seitentriebe auf 2
+ –3 Knospen einkürzen\, daran wachsen die Früchte. Erfrorene Spitzen e
+ ntfernen.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🌳 Gartenarbeiten Februar (20)
@@ -161,7 +162,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270301T090000
 DTEND:20270301T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten März (24)
+SUMMARY:🌳 Gartenarbeiten März (25)
 DESCRIPTION:• Erziehungsschnitt Apfel und Birne [Schnitt\; Apfel\, Birne
  ] (läuft weiter)\nBäume von 2022 und 2024: Mitte und 3–4 Leitäste f
  ördern\, Konkurrenztriebe und nach innen wachsende Triebe entfernen. Lei
@@ -213,57 +214,66 @@ DESCRIPTION:• Erziehungsschnitt Apfel und Birne [Schnitt\; Apfel\, Birne
   lassen [Pflege & Ernte\; Weiden\, Nützlinge]\nDie Kätzchen der Salweid
  e sind eine der ersten Pollenquellen für Mauerbienen und Hummeln. Vor de
  r Blüte nicht schneiden\, für den Palmbuschen nur wenige Zweige nehmen.
- \n\n• Silberweide: Formschnitt [Schnitt\; Weiden] (läuft weiter)\nIm S
- pätwinter vor dem Austrieb. Eine gerade Mitte fördern\, konkurrierende 
- Steiltriebe und Triebe am unteren Stamm entfernen\, den Stamm über mehre
- re Jahre schrittweise aufasten. Ohne Schnitt werden Silberweiden 20 m und
-  höher.\n\n• Eiben: Verjüngungsschnitt [Schnitt\; Eiben] (läuft weit
- er)\nEiben treiben auch aus altem Holz wieder aus. Starken Rückschnitt i
- m Spätwinter vor dem Austrieb machen. Bei großen Hecken auf zwei Jahre 
- verteilen: erst eine Seite\, im Jahr darauf die andere.\n\n• Kokons ins
-  Freie bringen [Pflege & Ernte\; Nützlinge]\nWenn die Palmkätzchen zu b
- lühen beginnen\, die Kokons in einem Schlupfkasten mit kleinem Ausfluglo
- ch neben die gereinigte Nisthilfe stellen. Die Nisthilfe sonnig nach Süd
- osten\, regengeschützt und fest montiert aufhängen. Eine Lehmstelle in 
- der Nähe hilft beim Verschließen der Zellen.\n\n• Brutzeit: Hecken un
- d Sträucher schonen [Pflege & Ernte\; Hainbuche\, Eiben\, Flieder\, Pfei
- fenstrauch\, Wildrosen\, Haselnuss\, Weiden\, Nützlinge]\nVon März bis 
- Mitte August keine größeren Schnitte an Hecken und Sträuchern. Nur kle
- ine Pflegeschnitte\, und nur nach einem Blick auf besetzte Nester. Verjü
- ngungsschnitte im Winter\, immer abschnittsweise\, damit Deckung und Futt
- er bleiben. Schnittgut als Reisighaufen oder Benjeshecke liegen lassen\, 
- das gibt Unterschlupf für Igel\, Zaunkönig und Insekten.\n\n• Bienens
- chutz beim Spritzen [Pflanzenschutz\; Nützlinge\, Pfirsich\, Marille\, Z
- wetschke\, Kirsche\, Apfel\, Birne]\nIn der Blüte keine bienengefährlic
- hen Mittel spritzen (Angabe auf der Packung). Wenn nötig abends spritzen
- \, wenn keine Bienen fliegen\, und blühende Untersaat vorher mähen.\n\n
- • Kräuselkrankheit vorbeugen [Pflanzenschutz\; Pfirsich] (läuft weite
- r)\nSpritzung mit einem zugelassenen Kupfermittel bei Knospenschwellen\, 
- meist Ende Februar bis Anfang März. Nach 10–14 Tagen wiederholen. Spä
- ter wirkt nichts mehr\, der Pilz sitzt dann schon im Blatt.\n\n• Austri
- ebsspritzung mit Öl [Pflanzenschutz\; Apfel\, Birne\, Zwetschke\, Holler
- \, Sonstige]\nZum Knospenaufbruch (Mausohrstadium) ein zugelassenes Raps
- öl- oder Paraffinölpräparat gegen überwinternde Läuse- und Spinnmilb
- eneier und Schildläuse. Auch das Pfaffenhütchen behandeln: Es ist Winte
- rwirt der Schwarzen Bohnenlaus.\n\n• Pflanzschnitt der neuen Bäume [Sc
- hnitt\; Kirsche\, Marille\, Zwetschke\, Pfirsich]\nBäume von 2026: Mitte
- ltrieb und 3–4 gut verteilte Seitentriebe wählen\, übrige entfernen. 
- Seitentriebe auf gleiche Höhe einkürzen (Saftwaage)\, Mitte etwas höhe
- r lassen. Pfirsiche erst zur Blüte schneiden.\n\n• Pfirsichschnitt zur
-  Blüte [Schnitt\; Pfirsich]\nPfirsiche tragen nur am einjährigen Holz. 
- Zur Blüte abgetragene Triebe entfernen und junge Fruchttriebe einkürzen
- . Lieber jedes Jahr kräftig als selten.\n\n• Spätfrost während der B
- lüte [Frostschutz\; Pfirsich\, Marille]\nBei angekündigten Frostnächte
- n kleine Bäume\, vor allem die Buschbäume\, abends mit Vlies abdecken u
- nd morgens wieder abnehmen.\n\n• Erdbeeren säubern [Pflege & Ernte\; E
- rdbeeren]\nAbgestorbene Blätter entfernen\, Boden lockern\, Kompost gebe
- n.\n\n• Brombeeren: Ruten anbinden und Seitentriebe einkürzen [Schnitt
- \; Brombeeren] (läuft weiter)\nDie vorjährigen Ruten fächerförmig am 
- Gerüst anbinden. Ihre Seitentriebe auf 2–3 Knospen einkürzen\, daran 
- wachsen die Früchte. Erfrorene Spitzen entfernen.
+ \n\n• Silberweide: mehrstämmig aufbauen [Schnitt\; Weiden] (läuft wei
+ ter)\nIm Spätwinter vor dem Austrieb\, an einem frostfreien Tag. Einmali
+ g zum Start: den jungen Stamm 5–10 cm über dem Boden abschneiden („a
+ uf den Stock setzen“) und den Pfahl entfernen. Im ersten Sommer alle Tr
+ iebe wachsen lassen. Im nächsten Spätwinter 4–6 kräftige\, gut verte
+ ilte Triebe behalten\, die möglichst tief und mit Abstand entspringen\, 
+ den Rest bodennah entfernen. So lässt sich bei Befall durch den Weidenbo
+ hrer ein einzelner Trieb ganz herausnehmen.\n\n• Silberweide: gestaffel
+ t verjüngen [Schnitt\; Weiden] (läuft weiter)\nSobald die mehrstämmige
+  Weide aufgebaut ist: alle 1–2 Jahre den ältesten\, dicksten Trieb bod
+ ennah herausnehmen und einen jungen nachziehen. So bleibt sie klein und d
+ as Holz jung\, das ist für den Weidenbohrer weniger attraktiv. Vorher au
+ f Vogelnester schauen. Die Ruten eignen sich zum Flechten oder als Rankhi
+ lfe.\n\n• Eiben: Verjüngungsschnitt [Schnitt\; Eiben] (läuft weiter)\
+ nEiben treiben auch aus altem Holz wieder aus. Starken Rückschnitt im Sp
+ ätwinter vor dem Austrieb machen. Bei großen Hecken auf zwei Jahre vert
+ eilen: erst eine Seite\, im Jahr darauf die andere.\n\n• Kokons ins Fre
+ ie bringen [Pflege & Ernte\; Nützlinge]\nWenn die Palmkätzchen zu blüh
+ en beginnen\, die Kokons in einem Schlupfkasten mit kleinem Ausflugloch n
+ eben die gereinigte Nisthilfe stellen. Die Nisthilfe sonnig nach Südoste
+ n\, regengeschützt und fest montiert aufhängen. Eine Lehmstelle in der 
+ Nähe hilft beim Verschließen der Zellen.\n\n• Brutzeit: Hecken und St
+ räucher schonen [Pflege & Ernte\; Hainbuche\, Eiben\, Flieder\, Pfeifens
+ trauch\, Wildrosen\, Haselnuss\, Weiden\, Nützlinge]\nVon März bis Mitt
+ e August keine größeren Schnitte an Hecken und Sträuchern. Nur kleine 
+ Pflegeschnitte\, und nur nach einem Blick auf besetzte Nester. Verjüngun
+ gsschnitte im Winter\, immer abschnittsweise\, damit Deckung und Futter b
+ leiben. Schnittgut als Reisighaufen oder Benjeshecke liegen lassen\, das 
+ gibt Unterschlupf für Igel\, Zaunkönig und Insekten.\n\n• Bienenschut
+ z beim Spritzen [Pflanzenschutz\; Nützlinge\, Pfirsich\, Marille\, Zwets
+ chke\, Kirsche\, Apfel\, Birne]\nIn der Blüte keine bienengefährlichen 
+ Mittel spritzen (Angabe auf der Packung). Wenn nötig abends spritzen\, w
+ enn keine Bienen fliegen\, und blühende Untersaat vorher mähen.\n\n• 
+ Kräuselkrankheit vorbeugen [Pflanzenschutz\; Pfirsich] (läuft weiter)\n
+ Spritzung mit einem zugelassenen Kupfermittel bei Knospenschwellen\, meis
+ t Ende Februar bis Anfang März. Nach 10–14 Tagen wiederholen. Später 
+ wirkt nichts mehr\, der Pilz sitzt dann schon im Blatt.\n\n• Austriebss
+ pritzung mit Öl [Pflanzenschutz\; Apfel\, Birne\, Zwetschke\, Holler\, S
+ onstige]\nZum Knospenaufbruch (Mausohrstadium) ein zugelassenes Rapsöl- 
+ oder Paraffinölpräparat gegen überwinternde Läuse- und Spinnmilbeneie
+ r und Schildläuse. Auch das Pfaffenhütchen behandeln: Es ist Winterwirt
+  der Schwarzen Bohnenlaus.\n\n• Pflanzschnitt der neuen Bäume [Schnitt
+ \; Kirsche\, Marille\, Zwetschke\, Pfirsich]\nBäume von 2026: Mitteltrie
+ b und 3–4 gut verteilte Seitentriebe wählen\, übrige entfernen. Seite
+ ntriebe auf gleiche Höhe einkürzen (Saftwaage)\, Mitte etwas höher las
+ sen. Pfirsiche erst zur Blüte schneiden.\n\n• Pfirsichschnitt zur Blü
+ te [Schnitt\; Pfirsich]\nPfirsiche tragen nur am einjährigen Holz. Zur B
+ lüte abgetragene Triebe entfernen und junge Fruchttriebe einkürzen. Lie
+ ber jedes Jahr kräftig als selten.\n\n• Spätfrost während der Blüte
+  [Frostschutz\; Pfirsich\, Marille]\nBei angekündigten Frostnächten kle
+ ine Bäume\, vor allem die Buschbäume\, abends mit Vlies abdecken und mo
+ rgens wieder abnehmen.\n\n• Erdbeeren säubern [Pflege & Ernte\; Erdbee
+ ren]\nAbgestorbene Blätter entfernen\, Boden lockern\, Kompost geben.\n\
+ n• Brombeeren: Ruten anbinden und Seitentriebe einkürzen [Schnitt\; Br
+ ombeeren] (läuft weiter)\nDie vorjährigen Ruten fächerförmig am Gerü
+ st anbinden. Ihre Seitentriebe auf 2–3 Knospen einkürzen\, daran wachs
+ en die Früchte. Erfrorene Spitzen entfernen.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten März (24)
+DESCRIPTION:🌳 Gartenarbeiten März (25)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -341,7 +351,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270501T090000
 DTEND:20270501T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten Mai (14)
+SUMMARY:🌳 Gartenarbeiten Mai (15)
 DESCRIPTION:• Flieder: Verblühtes entfernen und Formschnitt [Schnitt\; 
  Flieder]\nGleich nach der Blüte die verwelkten Rispen einzeln mit der Sc
  here abschneiden\, vorher auf Nester schauen. Hier nur behutsam arbeiten\
@@ -356,51 +366,59 @@ DESCRIPTION:• Flieder: Verblühtes entfernen und Formschnitt [Schnitt\;
   Weiden] (läuft weiter)\nDirekt nach dem Verblühen. Formschnitt: Triebe
   um ein Drittel bis zur Hälfte einkürzen. Verjüngung alle 2–3 Jahre:
   alle Triebe auf kurze Stummel zurücksetzen\, die Weide treibt kräftig 
- neu aus. Vorher auf Vogelnester schauen.\n\n• Junge Eiben gießen [Pfle
- ge & Ernte\; Eiben] (läuft weiter)\nEiben wurzeln anfangs flach und vert
- ragen keine Trockenheit\, aber auch keine Staunässe. Gelbe oder braune T
- riebspitzen deuten meist auf eines von beiden oder auf Wintersonne hin.\n
- \n• Brutzeit: Hecken und Sträucher schonen [Pflege & Ernte\; Hainbuche
- \, Eiben\, Flieder\, Pfeifenstrauch\, Wildrosen\, Haselnuss\, Weiden\, N
- ützlinge] (läuft weiter)\nVon März bis Mitte August keine größeren S
- chnitte an Hecken und Sträuchern. Nur kleine Pflegeschnitte\, und nur na
- ch einem Blick auf besetzte Nester. Verjüngungsschnitte im Winter\, imme
- r abschnittsweise\, damit Deckung und Futter bleiben. Schnittgut als Reis
- ighaufen oder Benjeshecke liegen lassen\, das gibt Unterschlupf für Igel
- \, Zaunkönig und Insekten.\n\n• Bienenschutz beim Spritzen [Pflanzensc
- hutz\; Nützlinge\, Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Bi
- rne] (läuft weiter)\nIn der Blüte keine bienengefährlichen Mittel spri
- tzen (Angabe auf der Packung). Wenn nötig abends spritzen\, wenn keine B
- ienen fliegen\, und blühende Untersaat vorher mähen.\n\n• Monilia-Spi
- tzendürre [Pflanzenschutz\; Marille\, Kirsche\, Pfirsich\, Zwetschke] (l
- äuft weiter)\nBei feuchtem Wetter in der Blüte welken ganze Triebspitze
- n. Befallene Triebe sofort 20–30 cm ins Gesunde zurückschneiden.\n\n
- • Blattläuse kontrollieren [Pflanzenschutz\; Holler\, Kirsche\, Zwetsc
- hke\, Pfirsich\, Apfel\, Sonstige] (läuft weiter)\nWöchentlich Triebspi
- tzen ansehen. Erstbefall mit scharfem Wasserstrahl abspritzen oder ausbre
- chen\, Marienkäfer und Florfliegen schonen. Bei starkem Befall ein zugel
- assenes Kaliseifenpräparat.\n\n• Jungbäume gießen [Pflege & Ernte\; 
- Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Blutpflaume] (
- läuft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit einmal pro Wo
- che 20–40 Liter pro Baum\, langsam und durchdringend. Baumscheibe mulch
- en und frei von Gras halten. Gilt für die Bäume von 2024 und 2026.\n\n
- • Kirschfruchtfliege [Pflanzenschutz\; Kirsche]\nGelbtafeln aufhängen\
- , sobald die Früchte von Grün nach Gelb umfärben. Carmen reift spät\,
-  daher besonders gefährdet.\n\n• Stachelbeeren: Mehltau und Blattwespe
-  [Pflanzenschutz\; Beeren]\nWeißer Belag an Triebspitzen: befallene Spit
- zen abschneiden. Kahlfraß durch grüne Larven der Stachelbeerblattwespe:
-  früh absammeln.\n\n• Gespinstmotte am Pfaffenhütchen [Pflanzenschutz
- \; Sonstige]\nWeiße Gespinste früh herausschneiden. Der Strauch erholt 
- sich auch nach Kahlfraß meist wieder.\n\n• Stroh unterlegen [Pflege & 
- Ernte\; Erdbeeren]\nUnter die Fruchtstände legen\, das hält die Frücht
- e sauber und trocken und verringert Grauschimmel.\n\n• Brombeeren: Jung
- ruten lenken [Pflege & Ernte\; Brombeeren]\nPro Pflanze 4–6 kräftige n
- eue Ruten behalten und getrennt von den tragenden Ruten anbinden\, die ü
- brigen bodennah entfernen. So bleibt der Strauch luftig und übersichtlic
- h.
+ neu aus. Vorher auf Vogelnester schauen.\n\n• Weidenbohrer: Stämme kon
+ trollieren [Pflanzenschutz\; Weiden\, Apfel\, Birne\, Kirsche]\nEinmal im
+  Monat den unteren Stamm ansehen: Löcher von etwa 1–2 cm\, grobes rotb
+ raunes Bohrmehl und Geruch nach Holzessig deuten auf Befall hin. Bei mehr
+ stämmigen Weiden den befallenen Trieb bis ins gesunde Holz zurückschnei
+ den\, bis kein Gang mehr zu sehen ist\, und das Holz nicht liegen lassen.
+  Veredelte Obstbäume nicht bodennah abschneiden\, sonst treibt nur die U
+ nterlage aus. Zur Flugzeit von etwa Juni bis August Wunden vermeiden\, au
+ ch durch Mäher und Trimmer. Ähnliche Löcher macht der Moschusbock\, da
+ her vor dem Schneiden genau hinschauen.\n\n• Junge Eiben gießen [Pfleg
+ e & Ernte\; Eiben] (läuft weiter)\nEiben wurzeln anfangs flach und vertr
+ agen keine Trockenheit\, aber auch keine Staunässe. Gelbe oder braune Tr
+ iebspitzen deuten meist auf eines von beiden oder auf Wintersonne hin.\n\
+ n• Brutzeit: Hecken und Sträucher schonen [Pflege & Ernte\; Hainbuche\
+ , Eiben\, Flieder\, Pfeifenstrauch\, Wildrosen\, Haselnuss\, Weiden\, Nü
+ tzlinge] (läuft weiter)\nVon März bis Mitte August keine größeren Sch
+ nitte an Hecken und Sträuchern. Nur kleine Pflegeschnitte\, und nur nach
+  einem Blick auf besetzte Nester. Verjüngungsschnitte im Winter\, immer 
+ abschnittsweise\, damit Deckung und Futter bleiben. Schnittgut als Reisig
+ haufen oder Benjeshecke liegen lassen\, das gibt Unterschlupf für Igel\,
+  Zaunkönig und Insekten.\n\n• Bienenschutz beim Spritzen [Pflanzenschu
+ tz\; Nützlinge\, Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birn
+ e] (läuft weiter)\nIn der Blüte keine bienengefährlichen Mittel spritz
+ en (Angabe auf der Packung). Wenn nötig abends spritzen\, wenn keine Bie
+ nen fliegen\, und blühende Untersaat vorher mähen.\n\n• Monilia-Spitz
+ endürre [Pflanzenschutz\; Marille\, Kirsche\, Pfirsich\, Zwetschke] (lä
+ uft weiter)\nBei feuchtem Wetter in der Blüte welken ganze Triebspitzen.
+  Befallene Triebe sofort 20–30 cm ins Gesunde zurückschneiden.\n\n• 
+ Blattläuse kontrollieren [Pflanzenschutz\; Holler\, Kirsche\, Zwetschke\
+ , Pfirsich\, Apfel\, Sonstige] (läuft weiter)\nWöchentlich Triebspitzen
+  ansehen. Erstbefall mit scharfem Wasserstrahl abspritzen oder ausbrechen
+ \, Marienkäfer und Florfliegen schonen. Bei starkem Befall ein zugelasse
+ nes Kaliseifenpräparat.\n\n• Jungbäume gießen [Pflege & Ernte\; Pfir
+ sich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Blutpflaume] (läu
+ ft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit einmal pro Woche 
+ 20–40 Liter pro Baum\, langsam und durchdringend. Baumscheibe mulchen u
+ nd frei von Gras halten. Gilt für die Bäume von 2024 und 2026.\n\n• K
+ irschfruchtfliege [Pflanzenschutz\; Kirsche]\nGelbtafeln aufhängen\, sob
+ ald die Früchte von Grün nach Gelb umfärben. Carmen reift spät\, dahe
+ r besonders gefährdet.\n\n• Stachelbeeren: Mehltau und Blattwespe [Pfl
+ anzenschutz\; Beeren]\nWeißer Belag an Triebspitzen: befallene Spitzen a
+ bschneiden. Kahlfraß durch grüne Larven der Stachelbeerblattwespe: frü
+ h absammeln.\n\n• Gespinstmotte am Pfaffenhütchen [Pflanzenschutz\; So
+ nstige]\nWeiße Gespinste früh herausschneiden. Der Strauch erholt sich 
+ auch nach Kahlfraß meist wieder.\n\n• Stroh unterlegen [Pflege & Ernte
+ \; Erdbeeren]\nUnter die Fruchtstände legen\, das hält die Früchte sau
+ ber und trocken und verringert Grauschimmel.\n\n• Brombeeren: Jungruten
+  lenken [Pflege & Ernte\; Brombeeren]\nPro Pflanze 4–6 kräftige neue R
+ uten behalten und getrennt von den tragenden Ruten anbinden\, die übrige
+ n bodennah entfernen. So bleibt der Strauch luftig und übersichtlich.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten Mai (14)
+DESCRIPTION:🌳 Gartenarbeiten Mai (15)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -410,7 +428,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270601T090000
 DTEND:20270601T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten Juni (15)
+SUMMARY:🌳 Gartenarbeiten Juni (16)
 DESCRIPTION:• Pfeifenstrauch: Schnitt nach der Blüte [Schnitt\; Pfeifen
  strauch]\nEr blüht im Mai und Juni am vorjährigen Holz. Nach der Blüte
   verblühte Triebe bis zu einem kräftigen jungen Seitentrieb zurückschn
@@ -433,47 +451,56 @@ DESCRIPTION:• Pfeifenstrauch: Schnitt nach der Blüte [Schnitt\; Pfeifen
  aselnuss]\nDünne Triebe\, die aus dem Boden rund um den Strauch kommen\,
   im Juni ausreißen oder am Ansatz abschneiden. Das bringt Kraft für die
   Nüsse. Ein paar kräftige behalten\, wenn ältere Triebe ersetzt werden
-  sollen.\n\n• Junge Eiben gießen [Pflege & Ernte\; Eiben] (läuft weit
- er)\nEiben wurzeln anfangs flach und vertragen keine Trockenheit\, aber a
- uch keine Staunässe. Gelbe oder braune Triebspitzen deuten meist auf ein
- es von beiden oder auf Wintersonne hin.\n\n• Brutzeit: Hecken und Strä
- ucher schonen [Pflege & Ernte\; Hainbuche\, Eiben\, Flieder\, Pfeifenstra
- uch\, Wildrosen\, Haselnuss\, Weiden\, Nützlinge] (läuft weiter)\nVon M
- ärz bis Mitte August keine größeren Schnitte an Hecken und Sträuchern
- . Nur kleine Pflegeschnitte\, und nur nach einem Blick auf besetzte Neste
- r. Verjüngungsschnitte im Winter\, immer abschnittsweise\, damit Deckung
-  und Futter bleiben. Schnittgut als Reisighaufen oder Benjeshecke liegen 
- lassen\, das gibt Unterschlupf für Igel\, Zaunkönig und Insekten.\n\n
- • Blattläuse kontrollieren [Pflanzenschutz\; Holler\, Kirsche\, Zwetsc
- hke\, Pfirsich\, Apfel\, Sonstige] (läuft weiter)\nWöchentlich Triebspi
- tzen ansehen. Erstbefall mit scharfem Wasserstrahl abspritzen oder ausbre
- chen\, Marienkäfer und Florfliegen schonen. Bei starkem Befall ein zugel
- assenes Kaliseifenpräparat.\n\n• Jungbäume gießen [Pflege & Ernte\; 
- Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Blutpflaume] (
- läuft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit einmal pro Wo
- che 20–40 Liter pro Baum\, langsam und durchdringend. Baumscheibe mulch
- en und frei von Gras halten. Gilt für die Bäume von 2024 und 2026.\n\n
- • Stachelbeeren: Mehltau und Blattwespe [Pflanzenschutz\; Beeren] (läu
- ft weiter)\nWeißer Belag an Triebspitzen: befallene Spitzen abschneiden.
-  Kahlfraß durch grüne Larven der Stachelbeerblattwespe: früh absammeln
- .\n\n• Früchte ausdünnen [Pflege & Ernte\; Pfirsich\, Marille\, Apfel
- ]\nNach dem natürlichen Junifruchtfall zu dichten Behang ausdünnen: Pfi
- rsich etwa eine Frucht pro 10–15 cm. Junge Bäume nur wenige Früchte t
- ragen lassen.\n\n• Sommerriss bei Jungbäumen [Schnitt\; Pfirsich\, Mar
- ille\, Zwetschke\, Kirsche\, Apfel\, Birne]\nSteile Konkurrenztriebe und 
- Wasserschosse noch grün ausreißen. Flache Seitentriebe mit Spreizhölze
- rn oder Schnur waagrechter stellen.\n\n• Pflaumenwickler [Pflanzenschut
- z\; Zwetschke]\nMadige Früchte (auch Mirabelle) deuten auf Pflaumenwickl
- er. Pheromonfallen zeigen den Flug an\, befallene Früchte früh absammel
- n.\n\n• Hollerblüten ernten [Pflege & Ernte\; Holler]\nBei trockenem W
- etter vormittags ernten. Nicht alle Dolden nehmen\, wenn Beeren gewünsch
- t sind.\n\n• Brombeeren: Jungruten lenken [Pflege & Ernte\; Brombeeren]
-  (läuft weiter)\nPro Pflanze 4–6 kräftige neue Ruten behalten und get
- rennt von den tragenden Ruten anbinden\, die übrigen bodennah entfernen.
-  So bleibt der Strauch luftig und übersichtlich.
+  sollen.\n\n• Weidenbohrer: Stämme kontrollieren [Pflanzenschutz\; Wei
+ den\, Apfel\, Birne\, Kirsche] (läuft weiter)\nEinmal im Monat den unter
+ en Stamm ansehen: Löcher von etwa 1–2 cm\, grobes rotbraunes Bohrmehl 
+ und Geruch nach Holzessig deuten auf Befall hin. Bei mehrstämmigen Weide
+ n den befallenen Trieb bis ins gesunde Holz zurückschneiden\, bis kein G
+ ang mehr zu sehen ist\, und das Holz nicht liegen lassen. Veredelte Obstb
+ äume nicht bodennah abschneiden\, sonst treibt nur die Unterlage aus. Zu
+ r Flugzeit von etwa Juni bis August Wunden vermeiden\, auch durch Mäher 
+ und Trimmer. Ähnliche Löcher macht der Moschusbock\, daher vor dem Schn
+ eiden genau hinschauen.\n\n• Junge Eiben gießen [Pflege & Ernte\; Eibe
+ n] (läuft weiter)\nEiben wurzeln anfangs flach und vertragen keine Trock
+ enheit\, aber auch keine Staunässe. Gelbe oder braune Triebspitzen deute
+ n meist auf eines von beiden oder auf Wintersonne hin.\n\n• Brutzeit: H
+ ecken und Sträucher schonen [Pflege & Ernte\; Hainbuche\, Eiben\, Fliede
+ r\, Pfeifenstrauch\, Wildrosen\, Haselnuss\, Weiden\, Nützlinge] (läuft
+  weiter)\nVon März bis Mitte August keine größeren Schnitte an Hecken 
+ und Sträuchern. Nur kleine Pflegeschnitte\, und nur nach einem Blick auf
+  besetzte Nester. Verjüngungsschnitte im Winter\, immer abschnittsweise\
+ , damit Deckung und Futter bleiben. Schnittgut als Reisighaufen oder Benj
+ eshecke liegen lassen\, das gibt Unterschlupf für Igel\, Zaunkönig und 
+ Insekten.\n\n• Blattläuse kontrollieren [Pflanzenschutz\; Holler\, Kir
+ sche\, Zwetschke\, Pfirsich\, Apfel\, Sonstige] (läuft weiter)\nWöchent
+ lich Triebspitzen ansehen. Erstbefall mit scharfem Wasserstrahl abspritze
+ n oder ausbrechen\, Marienkäfer und Florfliegen schonen. Bei starkem Bef
+ all ein zugelassenes Kaliseifenpräparat.\n\n• Jungbäume gießen [Pfle
+ ge & Ernte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, B
+ lutpflaume] (läuft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit 
+ einmal pro Woche 20–40 Liter pro Baum\, langsam und durchdringend. Baum
+ scheibe mulchen und frei von Gras halten. Gilt für die Bäume von 2024 u
+ nd 2026.\n\n• Stachelbeeren: Mehltau und Blattwespe [Pflanzenschutz\; B
+ eeren] (läuft weiter)\nWeißer Belag an Triebspitzen: befallene Spitzen 
+ abschneiden. Kahlfraß durch grüne Larven der Stachelbeerblattwespe: fr
+ üh absammeln.\n\n• Früchte ausdünnen [Pflege & Ernte\; Pfirsich\, Ma
+ rille\, Apfel]\nNach dem natürlichen Junifruchtfall zu dichten Behang au
+ sdünnen: Pfirsich etwa eine Frucht pro 10–15 cm. Junge Bäume nur weni
+ ge Früchte tragen lassen.\n\n• Sommerriss bei Jungbäumen [Schnitt\; P
+ firsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne]\nSteile Konkurre
+ nztriebe und Wasserschosse noch grün ausreißen. Flache Seitentriebe mit
+  Spreizhölzern oder Schnur waagrechter stellen.\n\n• Pflaumenwickler [
+ Pflanzenschutz\; Zwetschke]\nMadige Früchte (auch Mirabelle) deuten auf 
+ Pflaumenwickler. Pheromonfallen zeigen den Flug an\, befallene Früchte f
+ rüh absammeln.\n\n• Hollerblüten ernten [Pflege & Ernte\; Holler]\nBe
+ i trockenem Wetter vormittags ernten. Nicht alle Dolden nehmen\, wenn Bee
+ ren gewünscht sind.\n\n• Brombeeren: Jungruten lenken [Pflege & Ernte\
+ ; Brombeeren] (läuft weiter)\nPro Pflanze 4–6 kräftige neue Ruten beh
+ alten und getrennt von den tragenden Ruten anbinden\, die übrigen bodenn
+ ah entfernen. So bleibt der Strauch luftig und übersichtlich.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten Juni (15)
+DESCRIPTION:🌳 Gartenarbeiten Juni (16)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -483,7 +510,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270701T090000
 DTEND:20270701T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten Juli (15)
+SUMMARY:🌳 Gartenarbeiten Juli (16)
 DESCRIPTION:• Pfeifenstrauch: Schnitt nach der Blüte [Schnitt\; Pfeifen
  strauch] (läuft weiter)\nEr blüht im Mai und Juni am vorjährigen Holz.
   Nach der Blüte verblühte Triebe bis zu einem kräftigen jungen Seitent
@@ -497,51 +524,60 @@ DESCRIPTION:• Pfeifenstrauch: Schnitt nach der Blüte [Schnitt\; Pfeifen
  m Bohrloch laufend aufsammeln und entsorgen\, damit die Larven nicht im B
  oden überwintern.\n\n• Wildrosen: leichter Formschnitt [Schnitt\; Wild
  rosen]\nNach der Blüte nur zu lange oder störende Triebe einkürzen. Ve
- rblühtes stehen lassen\, daraus werden Hagebutten.\n\n• Junge Eiben gi
- eßen [Pflege & Ernte\; Eiben] (läuft weiter)\nEiben wurzeln anfangs fla
- ch und vertragen keine Trockenheit\, aber auch keine Staunässe. Gelbe od
- er braune Triebspitzen deuten meist auf eines von beiden oder auf Winters
- onne hin.\n\n• Brutzeit: Hecken und Sträucher schonen [Pflege & Ernte\
- ; Hainbuche\, Eiben\, Flieder\, Pfeifenstrauch\, Wildrosen\, Haselnuss\, 
- Weiden\, Nützlinge] (läuft weiter)\nVon März bis Mitte August keine gr
- ößeren Schnitte an Hecken und Sträuchern. Nur kleine Pflegeschnitte\, 
- und nur nach einem Blick auf besetzte Nester. Verjüngungsschnitte im Win
- ter\, immer abschnittsweise\, damit Deckung und Futter bleiben. Schnittgu
- t als Reisighaufen oder Benjeshecke liegen lassen\, das gibt Unterschlupf
-  für Igel\, Zaunkönig und Insekten.\n\n• Jungbäume gießen [Pflege &
-  Ernte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Blutp
- flaume] (läuft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit einm
- al pro Woche 20–40 Liter pro Baum\, langsam und durchdringend. Baumsche
- ibe mulchen und frei von Gras halten. Gilt für die Bäume von 2024 und 2
- 026.\n\n• Sommerriss bei Jungbäumen [Schnitt\; Pfirsich\, Marille\, Zw
- etschke\, Kirsche\, Apfel\, Birne] (läuft weiter)\nSteile Konkurrenztrie
- be und Wasserschosse noch grün ausreißen. Flache Seitentriebe mit Sprei
- zhölzern oder Schnur waagrechter stellen.\n\n• Pflaumenwickler [Pflanz
- enschutz\; Zwetschke] (läuft weiter)\nMadige Früchte (auch Mirabelle) d
- euten auf Pflaumenwickler. Pheromonfallen zeigen den Flug an\, befallene 
- Früchte früh absammeln.\n\n• Schnitt nach der Ernte [Schnitt\; Kirsch
- e\, Marille]\nKirschen und Marillen im Sommer schneiden\, nicht im Winter
- : Die Wunden heilen dann schneller\, es gibt weniger Gummifluss und Pilzb
- efall.\n\n• Sommerhimbeeren (Glen Ample) schneiden [Schnitt\; Beeren]\n
- Glen Ample trägt am zweijährigen Holz. Abgetragene Ruten nach der Ernte
-  bodennah entfernen. Von den neuen Ruten 8–10 kräftige pro Meter stehe
- n lassen.\n\n• Erdbeeren nach der Ernte [Pflege & Ernte\; Erdbeeren]\nA
- usläufer entfernen (oder zur Vermehrung bewurzeln lassen)\, altes Laub z
- urückschneiden\, leicht düngen. Beete alle 3–4 Jahre neu anlegen\, Ne
- upflanzung bis Mitte September.\n\n• Brombeeren: Jungruten lenken [Pfle
- ge & Ernte\; Brombeeren] (läuft weiter)\nPro Pflanze 4–6 kräftige neu
- e Ruten behalten und getrennt von den tragenden Ruten anbinden\, die übr
- igen bodennah entfernen. So bleibt der Strauch luftig und übersichtlich.
- \n\n• Brombeeren ernten [Pflege & Ernte\; Brombeeren]\nNavaho ab Juli\,
-  Loch Ness ab August\, Thornless Evergreen am spätesten bis in den Herbs
- t. Nur vollreife\, tiefschwarze Früchte pflücken\, alle 2–3 Tage durc
- hgehen.\n\n• Kirschessigfliege [Pflanzenschutz\; Brombeeren\, Beeren]\n
- Bei späten Beeren (Thornless Evergreen\, Loch Ness\, Herbsthimbeeren) of
- t und vollständig ernten\, überreife und faulende Früchte entfernen. B
- ei starkem Befall ein feinmaschiges Netz.
+ rblühtes stehen lassen\, daraus werden Hagebutten.\n\n• Weidenbohrer: 
+ Stämme kontrollieren [Pflanzenschutz\; Weiden\, Apfel\, Birne\, Kirsche]
+  (läuft weiter)\nEinmal im Monat den unteren Stamm ansehen: Löcher von 
+ etwa 1–2 cm\, grobes rotbraunes Bohrmehl und Geruch nach Holzessig deut
+ en auf Befall hin. Bei mehrstämmigen Weiden den befallenen Trieb bis ins
+  gesunde Holz zurückschneiden\, bis kein Gang mehr zu sehen ist\, und da
+ s Holz nicht liegen lassen. Veredelte Obstbäume nicht bodennah abschneid
+ en\, sonst treibt nur die Unterlage aus. Zur Flugzeit von etwa Juni bis A
+ ugust Wunden vermeiden\, auch durch Mäher und Trimmer. Ähnliche Löcher
+  macht der Moschusbock\, daher vor dem Schneiden genau hinschauen.\n\n•
+  Junge Eiben gießen [Pflege & Ernte\; Eiben] (läuft weiter)\nEiben wurz
+ eln anfangs flach und vertragen keine Trockenheit\, aber auch keine Staun
+ ässe. Gelbe oder braune Triebspitzen deuten meist auf eines von beiden o
+ der auf Wintersonne hin.\n\n• Brutzeit: Hecken und Sträucher schonen [
+ Pflege & Ernte\; Hainbuche\, Eiben\, Flieder\, Pfeifenstrauch\, Wildrosen
+ \, Haselnuss\, Weiden\, Nützlinge] (läuft weiter)\nVon März bis Mitte 
+ August keine größeren Schnitte an Hecken und Sträuchern. Nur kleine Pf
+ legeschnitte\, und nur nach einem Blick auf besetzte Nester. Verjüngungs
+ schnitte im Winter\, immer abschnittsweise\, damit Deckung und Futter ble
+ iben. Schnittgut als Reisighaufen oder Benjeshecke liegen lassen\, das gi
+ bt Unterschlupf für Igel\, Zaunkönig und Insekten.\n\n• Jungbäume gi
+ eßen [Pflege & Ernte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\
+ , Birne\, Blutpflaume] (läuft weiter)\nAuch die junge Blutpflaume. Bei T
+ rockenheit einmal pro Woche 20–40 Liter pro Baum\, langsam und durchdri
+ ngend. Baumscheibe mulchen und frei von Gras halten. Gilt für die Bäume
+  von 2024 und 2026.\n\n• Sommerriss bei Jungbäumen [Schnitt\; Pfirsich
+ \, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne] (läuft weiter)\nSteile
+  Konkurrenztriebe und Wasserschosse noch grün ausreißen. Flache Seitent
+ riebe mit Spreizhölzern oder Schnur waagrechter stellen.\n\n• Pflaumen
+ wickler [Pflanzenschutz\; Zwetschke] (läuft weiter)\nMadige Früchte (au
+ ch Mirabelle) deuten auf Pflaumenwickler. Pheromonfallen zeigen den Flug 
+ an\, befallene Früchte früh absammeln.\n\n• Schnitt nach der Ernte [S
+ chnitt\; Kirsche\, Marille]\nKirschen und Marillen im Sommer schneiden\, 
+ nicht im Winter: Die Wunden heilen dann schneller\, es gibt weniger Gummi
+ fluss und Pilzbefall.\n\n• Sommerhimbeeren (Glen Ample) schneiden [Schn
+ itt\; Beeren]\nGlen Ample trägt am zweijährigen Holz. Abgetragene Ruten
+  nach der Ernte bodennah entfernen. Von den neuen Ruten 8–10 kräftige 
+ pro Meter stehen lassen.\n\n• Erdbeeren nach der Ernte [Pflege & Ernte\
+ ; Erdbeeren]\nAusläufer entfernen (oder zur Vermehrung bewurzeln lassen)
+ \, altes Laub zurückschneiden\, leicht düngen. Beete alle 3–4 Jahre n
+ eu anlegen\, Neupflanzung bis Mitte September.\n\n• Brombeeren: Jungrut
+ en lenken [Pflege & Ernte\; Brombeeren] (läuft weiter)\nPro Pflanze 4–
+ 6 kräftige neue Ruten behalten und getrennt von den tragenden Ruten anbi
+ nden\, die übrigen bodennah entfernen. So bleibt der Strauch luftig und 
+ übersichtlich.\n\n• Brombeeren ernten [Pflege & Ernte\; Brombeeren]\nN
+ avaho ab Juli\, Loch Ness ab August\, Thornless Evergreen am spätesten b
+ is in den Herbst. Nur vollreife\, tiefschwarze Früchte pflücken\, alle 
+ 2–3 Tage durchgehen.\n\n• Kirschessigfliege [Pflanzenschutz\; Brombee
+ ren\, Beeren]\nBei späten Beeren (Thornless Evergreen\, Loch Ness\, Herb
+ sthimbeeren) oft und vollständig ernten\, überreife und faulende Früch
+ te entfernen. Bei starkem Befall ein feinmaschiges Netz.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten Juli (15)
+DESCRIPTION:🌳 Gartenarbeiten Juli (16)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -551,7 +587,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270801T090000
 DTEND:20270801T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten August (18)
+SUMMARY:🌳 Gartenarbeiten August (19)
 DESCRIPTION:• Hainbuchenhecke: Formschnitt nach der Brutzeit [Schnitt\; 
  Hainbuche]\nÖkologisch schneiden: erst wenn die Jungvögel ausgeflogen s
  ind\, meist ab Mitte August. Vorher die Hecke abgehen und auf besetzte Ne
@@ -577,54 +613,63 @@ DESCRIPTION:• Hainbuchenhecke: Formschnitt nach der Brutzeit [Schnitt\;
  äßig aufsammeln\, bevor Mäuse und Eichhörnchen sie holen\, dann lufti
  g trocknen.\n\n• Wildrosen: leichter Formschnitt [Schnitt\; Wildrosen] 
  (läuft weiter)\nNach der Blüte nur zu lange oder störende Triebe eink
- ürzen. Verblühtes stehen lassen\, daraus werden Hagebutten.\n\n• Eibe
- n: Formschnitt nach der Brutzeit [Schnitt\; Eiben]\nAb Mitte August\, wen
- n die Jungvögel ausgeflogen sind. Dichte Eiben sind beliebte Nistplätze
- \, vorher kontrollieren. Junge Eiben seitlich leicht einkürzen\, die Spi
- tze erst bei der gewünschten Höhe. Eiben sind in allen Teilen giftig: H
- andschuhe tragen\, Schnittgut nicht an Tiere geben.\n\n• Junge Eiben gi
- eßen [Pflege & Ernte\; Eiben] (läuft weiter)\nEiben wurzeln anfangs fla
- ch und vertragen keine Trockenheit\, aber auch keine Staunässe. Gelbe od
- er braune Triebspitzen deuten meist auf eines von beiden oder auf Winters
- onne hin.\n\n• Brutzeit: Hecken und Sträucher schonen [Pflege & Ernte\
- ; Hainbuche\, Eiben\, Flieder\, Pfeifenstrauch\, Wildrosen\, Haselnuss\, 
- Weiden\, Nützlinge] (läuft weiter)\nVon März bis Mitte August keine gr
- ößeren Schnitte an Hecken und Sträuchern. Nur kleine Pflegeschnitte\, 
- und nur nach einem Blick auf besetzte Nester. Verjüngungsschnitte im Win
- ter\, immer abschnittsweise\, damit Deckung und Futter bleiben. Schnittgu
- t als Reisighaufen oder Benjeshecke liegen lassen\, das gibt Unterschlupf
-  für Igel\, Zaunkönig und Insekten.\n\n• Jungbäume gießen [Pflege &
-  Ernte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Blutp
- flaume] (läuft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit einm
- al pro Woche 20–40 Liter pro Baum\, langsam und durchdringend. Baumsche
- ibe mulchen und frei von Gras halten. Gilt für die Bäume von 2024 und 2
- 026.\n\n• Pflaumenwickler [Pflanzenschutz\; Zwetschke] (läuft weiter)\
- nMadige Früchte (auch Mirabelle) deuten auf Pflaumenwickler. Pheromonfal
- len zeigen den Flug an\, befallene Früchte früh absammeln.\n\n• Schni
- tt nach der Ernte [Schnitt\; Kirsche\, Marille] (läuft weiter)\nKirschen
-  und Marillen im Sommer schneiden\, nicht im Winter: Die Wunden heilen da
- nn schneller\, es gibt weniger Gummifluss und Pilzbefall.\n\n• Sommerhi
- mbeeren (Glen Ample) schneiden [Schnitt\; Beeren] (läuft weiter)\nGlen A
- mple trägt am zweijährigen Holz. Abgetragene Ruten nach der Ernte boden
- nah entfernen. Von den neuen Ruten 8–10 kräftige pro Meter stehen lass
- en.\n\n• Erdbeeren nach der Ernte [Pflege & Ernte\; Erdbeeren] (läuft 
- weiter)\nAusläufer entfernen (oder zur Vermehrung bewurzeln lassen)\, al
- tes Laub zurückschneiden\, leicht düngen. Beete alle 3–4 Jahre neu an
- legen\, Neupflanzung bis Mitte September.\n\n• Sommerschnitt Apfel und 
- Birne [Schnitt\; Apfel\, Birne]\nWasserschosse und zu dichte Triebe entfe
- rnen. Das bremst das Wachstum und bringt Licht an die Früchte.\n\n• Zw
- etschke und Mirabelle auslichten [Schnitt\; Zwetschke]\nNach der Ernte zu
-  dichte und nach innen wachsende Triebe herausnehmen.\n\n• Brombeeren e
- rnten [Pflege & Ernte\; Brombeeren] (läuft weiter)\nNavaho ab Juli\, Loc
- h Ness ab August\, Thornless Evergreen am spätesten bis in den Herbst. N
- ur vollreife\, tiefschwarze Früchte pflücken\, alle 2–3 Tage durchgeh
- en.\n\n• Kirschessigfliege [Pflanzenschutz\; Brombeeren\, Beeren] (läu
- ft weiter)\nBei späten Beeren (Thornless Evergreen\, Loch Ness\, Herbsth
- imbeeren) oft und vollständig ernten\, überreife und faulende Früchte 
- entfernen. Bei starkem Befall ein feinmaschiges Netz.
+ ürzen. Verblühtes stehen lassen\, daraus werden Hagebutten.\n\n• Weid
+ enbohrer: Stämme kontrollieren [Pflanzenschutz\; Weiden\, Apfel\, Birne\
+ , Kirsche] (läuft weiter)\nEinmal im Monat den unteren Stamm ansehen: L
+ öcher von etwa 1–2 cm\, grobes rotbraunes Bohrmehl und Geruch nach Hol
+ zessig deuten auf Befall hin. Bei mehrstämmigen Weiden den befallenen Tr
+ ieb bis ins gesunde Holz zurückschneiden\, bis kein Gang mehr zu sehen i
+ st\, und das Holz nicht liegen lassen. Veredelte Obstbäume nicht bodenna
+ h abschneiden\, sonst treibt nur die Unterlage aus. Zur Flugzeit von etwa
+  Juni bis August Wunden vermeiden\, auch durch Mäher und Trimmer. Ähnli
+ che Löcher macht der Moschusbock\, daher vor dem Schneiden genau hinscha
+ uen.\n\n• Eiben: Formschnitt nach der Brutzeit [Schnitt\; Eiben]\nAb Mi
+ tte August\, wenn die Jungvögel ausgeflogen sind. Dichte Eiben sind beli
+ ebte Nistplätze\, vorher kontrollieren. Junge Eiben seitlich leicht eink
+ ürzen\, die Spitze erst bei der gewünschten Höhe. Eiben sind in allen 
+ Teilen giftig: Handschuhe tragen\, Schnittgut nicht an Tiere geben.\n\n
+ • Junge Eiben gießen [Pflege & Ernte\; Eiben] (läuft weiter)\nEiben w
+ urzeln anfangs flach und vertragen keine Trockenheit\, aber auch keine St
+ aunässe. Gelbe oder braune Triebspitzen deuten meist auf eines von beide
+ n oder auf Wintersonne hin.\n\n• Brutzeit: Hecken und Sträucher schone
+ n [Pflege & Ernte\; Hainbuche\, Eiben\, Flieder\, Pfeifenstrauch\, Wildro
+ sen\, Haselnuss\, Weiden\, Nützlinge] (läuft weiter)\nVon März bis Mit
+ te August keine größeren Schnitte an Hecken und Sträuchern. Nur kleine
+  Pflegeschnitte\, und nur nach einem Blick auf besetzte Nester. Verjüngu
+ ngsschnitte im Winter\, immer abschnittsweise\, damit Deckung und Futter 
+ bleiben. Schnittgut als Reisighaufen oder Benjeshecke liegen lassen\, das
+  gibt Unterschlupf für Igel\, Zaunkönig und Insekten.\n\n• Jungbäume
+  gießen [Pflege & Ernte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apf
+ el\, Birne\, Blutpflaume] (läuft weiter)\nAuch die junge Blutpflaume. Be
+ i Trockenheit einmal pro Woche 20–40 Liter pro Baum\, langsam und durch
+ dringend. Baumscheibe mulchen und frei von Gras halten. Gilt für die Bä
+ ume von 2024 und 2026.\n\n• Pflaumenwickler [Pflanzenschutz\; Zwetschke
+ ] (läuft weiter)\nMadige Früchte (auch Mirabelle) deuten auf Pflaumenwi
+ ckler. Pheromonfallen zeigen den Flug an\, befallene Früchte früh absam
+ meln.\n\n• Schnitt nach der Ernte [Schnitt\; Kirsche\, Marille] (läuft
+  weiter)\nKirschen und Marillen im Sommer schneiden\, nicht im Winter: Di
+ e Wunden heilen dann schneller\, es gibt weniger Gummifluss und Pilzbefal
+ l.\n\n• Sommerhimbeeren (Glen Ample) schneiden [Schnitt\; Beeren] (läu
+ ft weiter)\nGlen Ample trägt am zweijährigen Holz. Abgetragene Ruten na
+ ch der Ernte bodennah entfernen. Von den neuen Ruten 8–10 kräftige pro
+  Meter stehen lassen.\n\n• Erdbeeren nach der Ernte [Pflege & Ernte\; E
+ rdbeeren] (läuft weiter)\nAusläufer entfernen (oder zur Vermehrung bewu
+ rzeln lassen)\, altes Laub zurückschneiden\, leicht düngen. Beete alle 
+ 3–4 Jahre neu anlegen\, Neupflanzung bis Mitte September.\n\n• Sommer
+ schnitt Apfel und Birne [Schnitt\; Apfel\, Birne]\nWasserschosse und zu d
+ ichte Triebe entfernen. Das bremst das Wachstum und bringt Licht an die F
+ rüchte.\n\n• Zwetschke und Mirabelle auslichten [Schnitt\; Zwetschke]\
+ nNach der Ernte zu dichte und nach innen wachsende Triebe herausnehmen.\n
+ \n• Brombeeren ernten [Pflege & Ernte\; Brombeeren] (läuft weiter)\nNa
+ vaho ab Juli\, Loch Ness ab August\, Thornless Evergreen am spätesten bi
+ s in den Herbst. Nur vollreife\, tiefschwarze Früchte pflücken\, alle 2
+ –3 Tage durchgehen.\n\n• Kirschessigfliege [Pflanzenschutz\; Brombeer
+ en\, Beeren] (läuft weiter)\nBei späten Beeren (Thornless Evergreen\, L
+ och Ness\, Herbsthimbeeren) oft und vollständig ernten\, überreife und 
+ faulende Früchte entfernen. Bei starkem Befall ein feinmaschiges Netz.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten August (18)
+DESCRIPTION:🌳 Gartenarbeiten August (19)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -634,7 +679,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20270901T090000
 DTEND:20270901T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten September (11)
+SUMMARY:🌳 Gartenarbeiten September (12)
 DESCRIPTION:• Hainbuchenhecke: Formschnitt nach der Brutzeit [Schnitt\; 
  Hainbuche] (läuft weiter)\nÖkologisch schneiden: erst wenn die Jungvög
  el ausgeflogen sind\, meist ab Mitte August. Vorher die Hecke abgehen und
@@ -650,37 +695,47 @@ DESCRIPTION:• Hainbuchenhecke: Formschnitt nach der Brutzeit [Schnitt\;
   abschneiden\, sonst verdrängen sie die rote Sorte.\n\n• Haselnüsse e
  rnten [Pflege & Ernte\; Haselnuss] (läuft weiter)\nReife Nüsse fallen v
  on selbst aus der Hülle. Regelmäßig aufsammeln\, bevor Mäuse und Eich
- hörnchen sie holen\, dann luftig trocknen.\n\n• Eiben: Formschnitt nac
- h der Brutzeit [Schnitt\; Eiben] (läuft weiter)\nAb Mitte August\, wenn 
- die Jungvögel ausgeflogen sind. Dichte Eiben sind beliebte Nistplätze\,
-  vorher kontrollieren. Junge Eiben seitlich leicht einkürzen\, die Spitz
- e erst bei der gewünschten Höhe. Eiben sind in allen Teilen giftig: Han
- dschuhe tragen\, Schnittgut nicht an Tiere geben.\n\n• Junge Eiben gie
- ßen [Pflege & Ernte\; Eiben] (läuft weiter)\nEiben wurzeln anfangs flac
- h und vertragen keine Trockenheit\, aber auch keine Staunässe. Gelbe ode
- r braune Triebspitzen deuten meist auf eines von beiden oder auf Winterso
- nne hin.\n\n• Jungbäume gießen [Pflege & Ernte\; Pfirsich\, Marille\,
-  Zwetschke\, Kirsche\, Apfel\, Birne\, Blutpflaume] (läuft weiter)\nAuch
-  die junge Blutpflaume. Bei Trockenheit einmal pro Woche 20–40 Liter pr
- o Baum\, langsam und durchdringend. Baumscheibe mulchen und frei von Gras
-  halten. Gilt für die Bäume von 2024 und 2026.\n\n• Sommerschnitt Apf
- el und Birne [Schnitt\; Apfel\, Birne] (läuft weiter)\nWasserschosse und
-  zu dichte Triebe entfernen. Das bremst das Wachstum und bringt Licht an 
- die Früchte.\n\n• Zwetschke und Mirabelle auslichten [Schnitt\; Zwetsc
- hke] (läuft weiter)\nNach der Ernte zu dichte und nach innen wachsende T
- riebe herausnehmen.\n\n• Leimringe anlegen [Pflanzenschutz\; Apfel\, Bi
- rne\, Kirsche\, Zwetschke]\nEnde September bis Oktober gegen den Frostspa
- nner\, der an den Stämmen hochklettert. Bis Februar hängen lassen.\n\n
- • Brombeeren ernten [Pflege & Ernte\; Brombeeren] (läuft weiter)\nNava
- ho ab Juli\, Loch Ness ab August\, Thornless Evergreen am spätesten bis 
- in den Herbst. Nur vollreife\, tiefschwarze Früchte pflücken\, alle 2
- –3 Tage durchgehen.\n\n• Kirschessigfliege [Pflanzenschutz\; Brombeer
- en\, Beeren] (läuft weiter)\nBei späten Beeren (Thornless Evergreen\, L
- och Ness\, Herbsthimbeeren) oft und vollständig ernten\, überreife und 
- faulende Früchte entfernen. Bei starkem Befall ein feinmaschiges Netz.
+ hörnchen sie holen\, dann luftig trocknen.\n\n• Weidenbohrer: Stämme 
+ kontrollieren [Pflanzenschutz\; Weiden\, Apfel\, Birne\, Kirsche] (läuft
+  weiter)\nEinmal im Monat den unteren Stamm ansehen: Löcher von etwa 1
+ –2 cm\, grobes rotbraunes Bohrmehl und Geruch nach Holzessig deuten auf
+  Befall hin. Bei mehrstämmigen Weiden den befallenen Trieb bis ins gesun
+ de Holz zurückschneiden\, bis kein Gang mehr zu sehen ist\, und das Holz
+  nicht liegen lassen. Veredelte Obstbäume nicht bodennah abschneiden\, s
+ onst treibt nur die Unterlage aus. Zur Flugzeit von etwa Juni bis August 
+ Wunden vermeiden\, auch durch Mäher und Trimmer. Ähnliche Löcher macht
+  der Moschusbock\, daher vor dem Schneiden genau hinschauen.\n\n• Eiben
+ : Formschnitt nach der Brutzeit [Schnitt\; Eiben] (läuft weiter)\nAb Mit
+ te August\, wenn die Jungvögel ausgeflogen sind. Dichte Eiben sind belie
+ bte Nistplätze\, vorher kontrollieren. Junge Eiben seitlich leicht eink
+ ürzen\, die Spitze erst bei der gewünschten Höhe. Eiben sind in allen 
+ Teilen giftig: Handschuhe tragen\, Schnittgut nicht an Tiere geben.\n\n
+ • Junge Eiben gießen [Pflege & Ernte\; Eiben] (läuft weiter)\nEiben w
+ urzeln anfangs flach und vertragen keine Trockenheit\, aber auch keine St
+ aunässe. Gelbe oder braune Triebspitzen deuten meist auf eines von beide
+ n oder auf Wintersonne hin.\n\n• Jungbäume gießen [Pflege & Ernte\; P
+ firsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Blutpflaume] (l
+ äuft weiter)\nAuch die junge Blutpflaume. Bei Trockenheit einmal pro Woc
+ he 20–40 Liter pro Baum\, langsam und durchdringend. Baumscheibe mulche
+ n und frei von Gras halten. Gilt für die Bäume von 2024 und 2026.\n\n
+ • Sommerschnitt Apfel und Birne [Schnitt\; Apfel\, Birne] (läuft weite
+ r)\nWasserschosse und zu dichte Triebe entfernen. Das bremst das Wachstum
+  und bringt Licht an die Früchte.\n\n• Zwetschke und Mirabelle auslich
+ ten [Schnitt\; Zwetschke] (läuft weiter)\nNach der Ernte zu dichte und n
+ ach innen wachsende Triebe herausnehmen.\n\n• Leimringe anlegen [Pflanz
+ enschutz\; Apfel\, Birne\, Kirsche\, Zwetschke]\nEnde September bis Oktob
+ er gegen den Frostspanner\, der an den Stämmen hochklettert. Bis Februar
+  hängen lassen.\n\n• Brombeeren ernten [Pflege & Ernte\; Brombeeren] (
+ läuft weiter)\nNavaho ab Juli\, Loch Ness ab August\, Thornless Evergree
+ n am spätesten bis in den Herbst. Nur vollreife\, tiefschwarze Früchte 
+ pflücken\, alle 2–3 Tage durchgehen.\n\n• Kirschessigfliege [Pflanze
+ nschutz\; Brombeeren\, Beeren] (läuft weiter)\nBei späten Beeren (Thorn
+ less Evergreen\, Loch Ness\, Herbsthimbeeren) oft und vollständig ernten
+ \, überreife und faulende Früchte entfernen. Bei starkem Befall ein fei
+ nmaschiges Netz.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten September (11)
+DESCRIPTION:🌳 Gartenarbeiten September (12)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
@@ -773,7 +828,7 @@ DTSTAMP:20261221T000000Z
 DTSTART:20261222T090000
 DTEND:20261222T093000
 RRULE:FREQ=YEARLY
-SUMMARY:🌳 Gartenarbeiten Dezember (10)
+SUMMARY:🌳 Gartenarbeiten Dezember (9)
 DESCRIPTION:• Weißanstrich an den Stämmen [Frostschutz\; Pfirsich\, Ma
  rille\, Zwetschke\, Kirsche\, Apfel\, Birne] (läuft weiter)\nKalkanstric
  h schützt vor Frostrissen durch starke Sonne und kalte Nächte. Besonder
@@ -798,28 +853,24 @@ DESCRIPTION:• Weißanstrich an den Stämmen [Frostschutz\; Pfirsich\, Ma
  ne Flanke\, im nächsten Jahr die andere. Bei 50–60 m Länge zusätzlic
  h in Stücke von etwa 15–20 m teilen und jeden Winter nur ein Stück st
  ark verjüngen. So bleibt immer genug dichte Hecke für die Vögel. So bl
- eibt die Hecke dicht und Vögeln bleibt Deckung.\n\n• Weiden als Kopfwe
- ide verjüngen [Schnitt\; Weiden]\nWenn die Silberweide klein bleiben sol
- l: als Kopfweide ziehen und alle 3–5 Jahre alle Triebe auf den Kopf zur
- ückschneiden\, in der Saftruhe bei frostfreiem Wetter. Die Ruten eignen 
- sich zum Flechten oder als Rankhilfe.\n\n• Wildbienen-Nisthilfe reinige
- n [Pflege & Ernte\; Nützlinge] (läuft weiter)\nVon November bis Jänner
- \, wenn die Bienen als Kokons ruhen. Nistbretter öffnen\, die Kokons der
-  Mauerbienen vorsichtig herauslösen. Zellen mit Schimmel\, Milben (feine
- r brauner Staub) oder Fliegenmaden entsorgen. Bretter mit Bürste und hei
- ßem Wasser reinigen und gut trocknen\, keine Reinigungsmittel.\n\n• Bi
- enen-Kokons richtig lagern [Pflege & Ernte\; Nützlinge] (läuft weiter)\
- nKühl (etwa 0–6 °C\, z. B. im Schuppen oder unbeheizten Keller)\, tro
- cken und mäusesicher in einer Schachtel. Nicht im warmen Haus\, sonst sc
- hlüpfen die Bienen zu früh.\n\n• Planung fürs neue Jahr [Pflege & Er
- nte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne\, Beeren\,
-  Brombeeren\, Erdbeeren\, Holler\, Kräuter\, Weiden\, Eiben\, Wildrosen\
- , Haselnuss\, Flieder\, Pfeifenstrauch\, Hainbuche\, Blutpflaume\, Nützl
- inge\, Sonstige]\nEtiketten und Sorten notieren\, Material bereitstellen:
-  Vlies\, Leimringe\, Gelbtafeln\, Kupfer- und Ölpräparat.
+ eibt die Hecke dicht und Vögeln bleibt Deckung.\n\n• Wildbienen-Nisthi
+ lfe reinigen [Pflege & Ernte\; Nützlinge] (läuft weiter)\nVon November 
+ bis Jänner\, wenn die Bienen als Kokons ruhen. Nistbretter öffnen\, die
+  Kokons der Mauerbienen vorsichtig herauslösen. Zellen mit Schimmel\, Mi
+ lben (feiner brauner Staub) oder Fliegenmaden entsorgen. Bretter mit Bür
+ ste und heißem Wasser reinigen und gut trocknen\, keine Reinigungsmittel
+ .\n\n• Bienen-Kokons richtig lagern [Pflege & Ernte\; Nützlinge] (läu
+ ft weiter)\nKühl (etwa 0–6 °C\, z. B. im Schuppen oder unbeheizten Ke
+ ller)\, trocken und mäusesicher in einer Schachtel. Nicht im warmen Haus
+ \, sonst schlüpfen die Bienen zu früh.\n\n• Planung fürs neue Jahr [
+ Pflege & Ernte\; Pfirsich\, Marille\, Zwetschke\, Kirsche\, Apfel\, Birne
+ \, Beeren\, Brombeeren\, Erdbeeren\, Holler\, Kräuter\, Weiden\, Eiben\,
+  Wildrosen\, Haselnuss\, Flieder\, Pfeifenstrauch\, Hainbuche\, Blutpflau
+ me\, Nützlinge\, Sonstige]\nEtiketten und Sorten notieren\, Material ber
+ eitstellen: Vlies\, Leimringe\, Gelbtafeln\, Kupfer- und Ölpräparat.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🌳 Gartenarbeiten Dezember (10)
+DESCRIPTION:🌳 Gartenarbeiten Dezember (9)
 TRIGGER:-PT0M
 END:VALARM
 END:VEVENT
