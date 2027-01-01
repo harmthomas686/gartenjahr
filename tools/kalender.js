@@ -13,7 +13,7 @@ for(let m=1;m<=12;m++){const ts=T.filter(t=>t[0].includes(m));if(!ts.length)cont
 const fix=[
 ['20270215','Pfirsich: Kräuselspritzung vorbereiten','Bei Knospenschwellen (meist Ende Feber/Anfang März) zugelassenes Kupfermittel spritzen, nach 10–14 Tagen wiederholen.'],
 ['20270301','Pflanzschnitt der Bäume von 2026','Kirsche Carmen, Zwetschke Haganta, Marille Aramis jetzt; Pfirsiche Poysdorfer und Jayhaven erst zur Blüte.'],
-['20270315','Austriebsspritzung mit Öl (Mausohrstadium)','Apfel, Birne, Zwetschke, Holler und Pfaffenhütchen. Zugelassenes Raps- oder Paraffinöl.'],
+['20270315','Austriebsspritzung mit Öl (Mausohrstadium)','Apfel, Birne, Zwetschke, Holler und Pfaffenhütchen. Zugelassenes Raps- oder Paraffinöl, Dosis laut Etikett. Rechner in der App unter „Spritzen“.'],
 ['20270501','Kontrolle: Blattläuse, Spitzendürre, Gespinstmotte','Triebspitzen von Holler, Pfaffenhütchen, Kirsche, Zwetschke ansehen; Monilia-Triebe ins Gesunde schneiden.'],
 ['20270515','Kirsche Carmen: Gelbtafeln aufhängen','Sobald die Früchte von Grün nach Gelb umfärben.'],
 ['20270610','Sommerriss: Wasserschosse und Konkurrenztriebe ausreißen','Bei allen jungen Bäumen grün ausreißen, flache Seitentriebe waagrecht stellen. Ende Juni wiederholen.'],
@@ -31,6 +31,7 @@ const fix=[
 ['20270420','Palmkätzchen schneiden','Nach dem Verblühen: Form- oder Verjüngungsschnitt.'],
 ['20270820','Eiben: Formschnitt nach der Brutzeit','Nester prüfen, Handschuhe tragen, Schnittgut nicht an Tiere.'],
 ['20271110','Weißanstrich an den Stämmen','Alle Obstbäume, besonders Marille und Pfirsich. Jungbäume vor Frost noch einmal gießen.'],
+['20270415','Apfel: Blattläuse kontrollieren (NeemAzal)','Nur bei Befall: 3 ml NeemAzal-T/S pro Liter Wasser, bis Ende der Blüte. Nicht an Birne und auf Abdrift achten.'],
 ];
 for(const [d,s,x] of fix)add(d,'🌳 '+s,x,'-P1D');
 const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gartenjahr//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Gartenjahr',...ev.flat(),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';

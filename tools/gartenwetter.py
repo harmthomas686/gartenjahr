@@ -27,6 +27,7 @@ SAISON = {
     "kraeusel_fruehjahr": ((2, 15), (4, 15)),   # Knospenschwellen bis Austrieb Pfirsich
     "kraeusel_herbst":    ((10, 20), (11, 30)), # Blattfall Pfirsich
     "oel_austrieb":       ((3, 10), (4, 25)),   # Mausohrstadium Apfel, Birne, Zwetschke, Holler
+    "neem":               ((4, 1), (5, 15)),    # Apfel: erste Läuse bis Ende der Blüte
     "winterschnitt":      ((1, 15), (3, 31)),   # Apfel, Birne, Beeren, Holler
     "pflanzschnitt":      ((3, 1), (4, 10)),    # Bäume von 2026
     "pfirsichschnitt":    ((3, 25), (4, 30)),   # zur Blüte
@@ -171,6 +172,12 @@ def analysiere(rows, hist, heute: date):
         f = fenster(rows, lambda i: spritz_ok(i))
         E.append(("info", "Spritzfenster allgemein",
                   f"Trocken, windstill, 6 h kein Regen danach: {text_fenster(rows, f)}." if f else "Kein gutes Spritzfenster in den nächsten 2½ Tagen."))
+
+    if in_saison(heute, "neem"):
+        f = fenster(rows, lambda i: spritz_ok(i, tmin=8))
+        E.append(("info", "Apfel: NeemAzal bei Blattläusen",
+                  "Nur bei sichtbarem Befall und bis Ende der Blüte, nicht an Birne (auch keine Abdrift). "
+                  + (f"Spritzfenster: {text_fenster(rows, f)}." if f else "Derzeit kein gutes Spritzfenster.")))
 
     # ---- Schnitt
     def schnitt_tage(trocken_nach_h, tmin=-5):

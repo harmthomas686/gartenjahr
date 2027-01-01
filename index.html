@@ -67,10 +67,17 @@ form.add .full{grid-column:1/-1}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:8px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:2px}
 .foot{color:var(--mut);font-size:13px;margin:24px 0 10px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tabs button{font:inherit;font-size:14px;font-weight:700;background:none;border:0;color:var(--mut);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
 nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
+.calc{display:grid;gap:12px;background:var(--card);border-radius:14px;padding:14px}
+.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.calc select,.calc input{width:100%}
+.calc .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.erg{font-family:Alegreya,serif;font-size:32px;font-weight:800;line-height:1.1}
+.erg small{display:block;font:15px/1.4 "Alegreya Sans",sans-serif;color:var(--mut);margin-top:4px}
+#sout{display:grid;gap:10px;margin-top:12px}#sout .rec{margin:0}#sout ul{margin:6px 0 0;padding-left:20px;font-size:16px}
 .test{font-size:13px;color:var(--mut);margin:10px 0 0}
 </style>
 </head>
@@ -99,6 +106,20 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
   <div id="ktasks"></div>
 </section>
 
+<section id="spritzen" hidden>
+  <h2>Dosierrechner</h2>
+  <div class="calc">
+    <label>Mittel<select id="smit"></select></label>
+    <label id="spfl-l">Pflanze<select id="spfl"></select></label>
+    <div class="zwei" id="smenge">
+      <label>Wasser in Liter<input id="slit" inputmode="decimal" value="5"></label>
+      <label>ml pro Liter<input id="sml" inputmode="decimal"></label>
+    </div>
+  </div>
+  <div id="sout" aria-live="polite"></div>
+  <p class="foot">Verbindlich ist immer das Etikett deiner Packung. Nur anwenden, wenn das Mittel für die Pflanze und für den Hausgarten zugelassen ist. Wie viel Brühe du brauchst, testest du am besten einmal mit klarem Wasser.</p>
+</section>
+
 <section id="baeume" hidden>
   <h2>Meine Bäume <span id="tcount" class="badge"></span></h2>
   <div id="trees"></div>
@@ -119,6 +140,7 @@ nav.tabs button[aria-current=page]{color:light-dark(#1f6b33,#8fd6a0)}
 <nav class="tabs" aria-label="Bereiche"><div>
   <button type="button" data-tab="heute" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Heute</button>
   <button type="button" data-tab="kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
+  <button type="button" data-tab="spritzen"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Spritzen</button>
   <button type="button" data-tab="baeume"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M9 22h6"/></svg>Bäume</button>
 </div></nav>
 
@@ -159,7 +181,7 @@ async function wetter(){
 (async()=>{
 let WX,ALT=false;
 try{({wx:WX,alt:ALT}=await wetter())}catch(e){document.getElementById("recs").innerHTML='<div class="rec warn"><b>Wetter nicht erreichbar</b><p>GeoSphere Austria antwortet gerade nicht. Bitte später neu öffnen. Der Kalender unten funktioniert trotzdem.</p></div>';WX={ref:new Date().toISOString(),hist:{regen_7t:0,tmin_7t:0,tmax_7t:0},rows:[]}}
-const SAISON={kraeusel_f:[[2,15],[4,15]],kraeusel_h:[[10,20],[11,30]],oel:[[3,10],[4,25]],winterschnitt:[[1,15],[3,31]],pflanzschnitt:[[3,1],[4,10]],pfirsichschnitt:[[3,25],[4,30]],stein_sommer:[[7,1],[8,31]],bl_frost:[[3,10],[5,15]],monilia:[[3,20],[5,10]],giessen:[[4,1],[10,15]],winter:[[11,15],[3,15]],spritzen:[[3,1],[9,30]]};
+const SAISON={kraeusel_f:[[2,15],[4,15]],kraeusel_h:[[10,20],[11,30]],oel:[[3,10],[4,25]],neem:[[4,1],[5,15]],winterschnitt:[[1,15],[3,31]],pflanzschnitt:[[3,1],[4,10]],pfirsichschnitt:[[3,25],[4,30]],stein_sommer:[[7,1],[8,31]],bl_frost:[[3,10],[5,15]],monilia:[[3,20],[5,10]],giessen:[[4,1],[10,15]],winter:[[11,15],[3,15]],spritzen:[[3,1],[9,30]]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
@@ -191,6 +213,7 @@ function analysiere(tag){
   if(inS(tag,"oel")){const fr=Math.min(...Object.values(nachtMin)),f=fenster(i=>spritzOk(i,8,25,6));
     E.push(fr<0?["info","Austriebsspritzung mit Öl",`Noch warten: Nachtfrost bis ${fr.toFixed(0)} °C angesagt.`]:f.length?["tun","Austriebsspritzung mit Öl",`Gutes Fenster: ${txtF(f)}. Apfel, Birne, Zwetschke, Holler, Pfaffenhütchen.`]:["info","Austriebsspritzung mit Öl","Kein passendes Fenster (unter 8 °C, nass oder windig)."]);
   } else if(inS(tag,"spritzen")){const f=fenster(i=>spritzOk(i));E.push(["info","Spritzfenster",f.length?`Trocken, windstill, 6 h kein Regen danach: ${txtF(f)}.`:"Kein gutes Spritzfenster in den nächsten 2½ Tagen."])}
+  if(inS(tag,"neem")){const f=fenster(i=>spritzOk(i,8));E.push(["info","Apfel: NeemAzal bei Blattläusen",`Nur bei sichtbarem Befall und bis Ende der Blüte, nicht an Birne (auch keine Abdrift). ${f.length?`Spritzfenster: ${txtF(f)}.`:"Derzeit kein gutes Spritzfenster."}`])}
   if(inS(tag,"winterschnitt")){const g=schnittTage(24);E.push([g.length?"tun":"info","Winterschnitt Apfel, Birne, Beeren, Holler",g.length?`Gute Tage (über −5 °C, trocken): ${g.map(wd).join(", ")}`:"Kein guter Schnitttag: zu kalt oder nass."])}
   const st=[];if(inS(tag,"pflanzschnitt"))st.push("Pflanzschnitt Bäume 2026");if(inS(tag,"pfirsichschnitt"))st.push("Pfirsichschnitt zur Blüte");if(inS(tag,"stein_sommer"))st.push("Kirsche und Marille nach der Ernte");
   if(st.length){const g=schnittTage(36,0);E.push([g.length?"tun":"info",st.join(" · "),g.length?`Gut, weil danach 1½ Tage trocken: ${g.map(wd).join(", ")}`:"Lieber warten: Regen kurz nach dem Schnitt fördert Pilzinfektionen und Gummifluss."])}
@@ -232,7 +255,30 @@ function drawTrees(){
 }
 $("nart").innerHTML=["Apfel","Birne","Kirsche","Marille","Pfirsich","Zwetschke","Mirabelle","Nuss","Sonstige"].map(a=>`<option>${a}</option>`).join("");
 
-function show(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({heute:drawHeute,kalender:drawKal,baeume:drawTrees})[tab]();scrollTo(0,0)}
+// Spritzen: Dosierrechner mit Zeitpunkt
+const zahl=s=>{const n=parseFloat(String(s).replace(",","."));return n>0&&n<=1000?n:0};
+const de=(n,k=1)=>n.toLocaleString("de-AT",{maximumFractionDigits:k});
+const mittel=()=>MITTEL.find(m=>m.id===$("smit").value);
+function waehleMittel(){const m=mittel(),ok=m.ml!=null;$("spfl-l").hidden=$("smenge").hidden=!ok;$("spfl-l").style.display=$("smenge").style.display=ok?"":"none";$("spfl").innerHTML=Object.keys(m.pflanzen).map(p=>`<option>${esc(p)}</option>`).join("");$("sml").value=ok?de(m.ml):"";$("sml").readOnly=!m.aendern;drawSpritzen()}
+function zeitpunkt(m){
+  if(!inS(tagObj(),m.saison)){const [[m1,d1],[m2,d2]]=SAISON[m.saison];return ["info","Jetzt nicht die Zeit",`Richtwert für deinen Garten: ${d1}. ${M[m1-1]} bis ${d2}. ${M[m2-1]}. ${m.wann}`]}
+  if(!R.length)return ["info","Kein Wetter geladen",m.wann];
+  const fr=Math.min(...Object.values(nachtMin));if(m.frostfrei&&fr<0)return ["info","Noch warten",`Nachtfrost bis ${fr.toFixed(0)} °C angesagt. ${m.wann}`];
+  const f=fenster(i=>spritzOk(i,m.tmin));return f.length?["tun","Gutes Wetterfenster",`${txtF(f)}. ${m.wann}`]:["info","Gerade kein gutes Wetter",`In den nächsten 2½ Tagen zu kühl, nass oder windig. ${m.wann}`]}
+function drawSpritzen(){
+  const m=mittel(),box=([s,t,x])=>`<div class="rec ${s}"><b>${esc(t)}</b><p>${esc(x)}</p></div>`;
+  const st=m.ml==null?"nein":m.pflanzen[$("spfl").value];
+  if(st==="nein"){$("sout").innerHTML=box(["warn",m.ml==null?"Nicht für Obstbäume":`${m.name}: nicht an ${$("spfl").value}`,m.nein]);return}
+  const l=zahl($("slit").value),ml=zahl($("sml").value);
+  $("sout").innerHTML=(l&&ml?`<div class="rec"><div class="erg">${de(l*ml)} ml ${esc(m.name)}<small>auf ${de(l)} Liter Wasser (${de(ml/10,2)} %)</small></div></div>`:box(["warn","Eingabe prüfen","Bitte Wassermenge und ml pro Liter als Zahl eingeben."]))
+    +(st==="etikett"?box(["warn",`Für ${$("spfl").value} zuerst das Etikett prüfen`,"Nur spritzen, wenn diese Pflanze dort als Anwendung steht. Dort stehen auch Dosis und Wartezeit, sie können abweichen."]):"")
+    +box(zeitpunkt(m))+`<div class="rec"><b>Darauf achten</b><ul>${m.punkte.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;
+}
+$("smit").innerHTML=MITTEL.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
+$("smit").addEventListener("change",waehleMittel);$("spfl").addEventListener("change",drawSpritzen);$("slit").addEventListener("input",drawSpritzen);$("sml").addEventListener("input",drawSpritzen);
+waehleMittel();
+
+function show(tab){document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});({heute:drawHeute,kalender:drawKal,spritzen:drawSpritzen,baeume:drawTrees})[tab]();scrollTo(0,0)}
 document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)});
 document.addEventListener("change",e=>{const c=e.target;if(c.matches(".task input")){const k=key(c.dataset.i,c.dataset.y);if(c.checked)done[k]=1;else delete done[k];save("gj-done",done);$("heute").hidden?drawKal():drawHeute()}});
 $("months").addEventListener("click",e=>{const b=e.target.closest("button");if(b){kmon=+b.dataset.m;drawKal()}});

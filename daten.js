@@ -88,7 +88,7 @@ var T=[
 [[3,4,5,6,7,8],"c",["Hainbuche","Eiben","Flieder","Pfeifenstrauch","Wildrosen","Haselnuss","Weiden","Nützlinge"],"Brutzeit: Hecken und Sträucher schonen","Von März bis Mitte August keine größeren Schnitte an Hecken und Sträuchern. Nur kleine Pflegeschnitte, und nur nach einem Blick auf besetzte Nester. Verjüngungsschnitte im Winter, immer abschnittsweise, damit Deckung und Futter bleiben. Schnittgut als Reisighaufen oder Benjeshecke liegen lassen, das gibt Unterschlupf für Igel, Zaunkönig und Insekten."],
 [[3,4,5],"p",["Nützlinge","Pfirsich","Marille","Zwetschke","Kirsche","Apfel","Birne"],"Bienenschutz beim Spritzen","In der Blüte keine bienengefährlichen Mittel spritzen (Angabe auf der Packung). Wenn nötig abends spritzen, wenn keine Bienen fliegen, und blühende Untersaat vorher mähen."],
 [[2,3],"p",["Pfirsich"],"Kräuselkrankheit vorbeugen","Spritzung mit einem zugelassenen Kupfermittel bei Knospenschwellen, meist Ende Februar bis Anfang März. Nach 10–14 Tagen wiederholen. Später wirkt nichts mehr, der Pilz sitzt dann schon im Blatt."],
-[[3,4],"p",["Apfel","Birne","Zwetschke","Holler","Sonstige"],"Austriebsspritzung mit Öl","Zum Knospenaufbruch (Mausohrstadium) ein zugelassenes Rapsöl- oder Paraffinölpräparat gegen überwinternde Läuse- und Spinnmilbeneier und Schildläuse. Auch das Pfaffenhütchen behandeln: Es ist Winterwirt der Schwarzen Bohnenlaus."],
+[[3,4],"p",["Apfel","Birne","Zwetschke","Holler","Sonstige"],"Austriebsspritzung mit Öl","Zum Knospenaufbruch (Mausohrstadium) ein zugelassenes Rapsöl- oder Paraffinölpräparat gegen überwinternde Läuse- und Spinnmilbeneier und Schildläuse. Auch das Pfaffenhütchen behandeln: Es ist Winterwirt der Schwarzen Bohnenlaus. Sunspray 11E hat auf dem Etikett keine Anwendung für Obstbäume. Dosierrechner und Wetterfenster stehen in der App unter „Spritzen“."],
 [[3],"s",["Kirsche","Marille","Zwetschke","Pfirsich"],"Pflanzschnitt der neuen Bäume","Bäume von 2026: Mitteltrieb und 3–4 gut verteilte Seitentriebe wählen, übrige entfernen. Seitentriebe auf gleiche Höhe einkürzen (Saftwaage), Mitte etwas höher lassen. Pfirsiche erst zur Blüte schneiden.",1],
 [[3,4],"s",["Pfirsich"],"Pfirsichschnitt zur Blüte","Pfirsiche tragen nur am einjährigen Holz. Zur Blüte abgetragene Triebe entfernen und junge Fruchttriebe einkürzen. Lieber jedes Jahr kräftig als selten."],
 [[3,4],"f",["Pfirsich","Marille"],"Spätfrost während der Blüte","Bei angekündigten Frostnächten kleine Bäume, vor allem die Buschbäume, abends mit Vlies abdecken und morgens wieder abnehmen."],
@@ -120,5 +120,25 @@ var T=[
 [[7,8,9],"c",["Brombeeren"],"Brombeeren ernten","Navaho ab Juli, Loch Ness ab August, Thornless Evergreen am spätesten bis in den Herbst. Nur vollreife, tiefschwarze Früchte pflücken, alle 2–3 Tage durchgehen."],
 [[7,8,9],"p",["Brombeeren","Beeren"],"Kirschessigfliege","Bei späten Beeren (Thornless Evergreen, Loch Ness, Herbsthimbeeren) oft und vollständig ernten, überreife und faulende Früchte entfernen. Bei starkem Befall ein feinmaschiges Netz."],
 [[10,11],"s",["Brombeeren"],"Brombeeren: abgetragene Ruten entfernen","Nach der Ernte die Ruten, die getragen haben, bodennah abschneiden, wie es auf dem Etikett von Navaho steht. Das beugt auch der Brombeergallmilbe vor, die rote, nicht ausreifende Früchte verursacht."],
-[[12],"c",["Pfirsich","Marille","Zwetschke","Kirsche","Apfel","Birne","Beeren","Brombeeren","Erdbeeren","Holler","Kräuter","Weiden","Eiben","Wildrosen","Haselnuss","Flieder","Pfeifenstrauch","Hainbuche","Blutpflaume","Nützlinge","Sonstige"],"Planung fürs neue Jahr","Etiketten und Sorten notieren, Material bereitstellen: Vlies, Leimringe, Gelbtafeln, Kupfer- und Ölpräparat."]
+[[12],"c",["Pfirsich","Marille","Zwetschke","Kirsche","Apfel","Birne","Beeren","Brombeeren","Erdbeeren","Holler","Kräuter","Weiden","Eiben","Wildrosen","Haselnuss","Flieder","Pfeifenstrauch","Hainbuche","Blutpflaume","Nützlinge","Sonstige"],"Planung fürs neue Jahr","Etiketten und Sorten notieren, Material bereitstellen: Vlies, Leimringe, Gelbtafeln, Kupfer- und Ölpräparat."],
+[[4,5],"p",["Apfel"],"Apfel: Blattläuse mit NeemAzal-T/S","Nur bei sichtbarem Befall, möglichst früh, bevor sich die Blätter einrollen, und spätestens bis Ende der Blüte. 3 ml pro Liter Wasser, Abstand mindestens 10 Tage, höchstens 4-mal. Nicht an Birne: Conference bekommt schon durch Abdrift Blattschäden. Neem wirkt langsam, die Läuse hören auf zu fressen und fallen nicht sofort ab. Dosierung und Wetterfenster stehen in der App unter „Spritzen“."]
+];
+
+// Spritzmittel für den Dosierrechner. ml = Milliliter pro Liter Wasser (null = keine Dosis für Obstbäume).
+// pflanzen: "ja" = passt, "etikett" = nur wenn die Kultur auf dem Etikett steht, "nein" = nicht anwenden.
+// Quellen: Etiketten/Produktseiten (Nufarm, Neudorff), AGES-Warndienst, LWG Bayern. Es gilt immer das Etikett der eigenen Packung.
+var MITTEL=[
+{id:"oel",name:"Austriebsspritzmittel (Paraffinöl)",ml:20,aendern:true,saison:"oel",tmin:8,frostfrei:true,
+ pflanzen:{Apfel:"ja",Birne:"ja",Zwetschke:"ja",Kirsche:"ja",Marille:"ja",Pfirsich:"ja",Holler:"etikett","Pfaffenhütchen":"etikett"},
+ wann:"Vom Knospenschwellen bis zum Mausohrstadium, hier meist Mitte März bis Mitte April. Sind die Blättchen schon entfaltet, nicht mehr spritzen, sonst nehmen sie Schaden.",
+ punkte:["20 ml pro Liter (2 %) gilt für Mittel wie Promanal Neu. Steht auf deiner Packung etwas anderes, den Wert oben ändern.","Nur bei trockenem, frostfreiem Wetter. Öl wirkt durch Ersticken: Stamm, Äste und Knospen rundum tropfnass spritzen.","Anzahl der Anwendungen laut Packung, oft nur eine."]},
+{id:"neem",name:"NeemAzal-T/S",ml:3,saison:"neem",tmin:8,
+ pflanzen:{Apfel:"ja",Birne:"nein",Zwetschke:"etikett",Kirsche:"etikett",Marille:"etikett",Pfirsich:"etikett",Holler:"etikett","Pfaffenhütchen":"etikett"},
+ nein:"Nicht an Birne anwenden. Conference gehört zu den empfindlichen Sorten und bekommt schon durch Abdrift Blattschäden. Der Hersteller rät bei Birnen generell ab, also auch Boscs Flaschenbirne auslassen.",
+ wann:"Bei den ersten Läusen, bevor sich die Blätter einrollen. Beim Apfel spätestens bis Ende der Blüte.",
+ punkte:["Abstand mindestens 10 Tage, höchstens 4 Anwendungen.","Zu Captan- und Delan-Mitteln beim Apfel mindestens 5 Tage Abstand halten (Gala und Braeburn 21 Tage).","Auf Abdrift achten: nicht spritzen, wenn der Wind zu den Birnen weht.","Nicht bienengefährlich (B4), trotzdem besser abends spritzen, wenn keine Bienen fliegen.","Wirkt langsam: Die Läuse hören auf zu fressen, fallen aber nicht sofort ab."]},
+{id:"sunspray",name:"Sunspray 11E",ml:null,
+ pflanzen:{},
+ nein:"Keine Dosis für Obstbäume. Auf dem Etikett steht nur „Zusatz zu Spritzbrühen“ für Blattherbizide im Feldbau (3 Liter pro Hektar), ohne Pflanzenschutzmittel-Registernummer. Für die Austriebsspritzung ein zugelassenes Paraffinölmittel nehmen oder bei der Plattner-Mühle nach einer Zulassung für Obst fragen.",
+ wann:"Für Obstbäume keine Angabe auf dem Etikett.",punkte:[]}
 ];
