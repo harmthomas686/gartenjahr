@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gartenjahr – Pflegekalender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1710);--ink:light-dark(#18231a,#e9f0e7);--mut:light-dark(#536156,#a5b3a7);--line:light-dark(#dfe7dc,#24332a);--band:light-dark(#1f4d2b,#16331e);--band2:light-dark(#2b6338,#1f4529);--acc:#f08a24;--card:light-dark(#f4f8f2,#142019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff;padding:28px 16px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.sub{color:#cfe3cf;margin:8px 0 22px;max-width:62ch}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+@media(max-width:720px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.months button{font:inherit;font-weight:700;color:#fff;background:var(--band2);border:0;border-radius:10px 10px 0 0;min-height:64px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+@media(max-width:720px){.months button{border-radius:10px}}
+.months button small{font-weight:400;font-size:13px;color:#cfe3cf}
+.months button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.months button[aria-pressed=true] small{color:var(--mut)}
+.months button.now::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:720px){header{padding-bottom:14px}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding:18px 0 4px}
+.head h2{font-size:clamp(32px,5vw,46px)}
+.head p{margin:0;color:var(--mut)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;padding:14px 0 30px}
+.cat h3{font-size:24px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cat h3 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.task{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.task b{display:block;font-size:18px;line-height:1.3}
+.task p{margin:6px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.tags .young{border-color:var(--acc);color:light-dark(#a04f00,#ffb26b)}
+.empty{color:var(--mut);padding:20px 0}
+.note{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px;color:var(--mut);margin:0 0 30px}
+section.inv{background:var(--card);padding:34px 0 44px;border-top:1px solid var(--line)}
+.inv h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}
+td.y{font-weight:700}
+.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
+.others div{background:var(--bg);border-radius:12px;padding:14px 16px}
+.others h3{font-size:20px;margin-bottom:6px}
+.others ul{margin:0;padding-left:18px}
+footer{padding:22px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Gartenjahr</h1>
+    <p class="sub">Pflegekalender für 15 Obstbäume, Beeren und Kräuter: Schnitt, Pflanzenschutz und Frostschutz Monat für Monat.</p>
+    <nav class="months" id="months" aria-label="Monat wählen"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar" id="filters" aria-label="Nach Pflanze filtern"></div>
+  <div class="head"><h2 id="mname">Dezember</h2><p id="mcount"></p></div>
+  <div class="cats" id="cats"></div>
+  <p class="note">Richtwerte für das Alpenvorland bei Kapelln (ca. 250–300 m): Blüte und Austrieb kommen hier etwas später als im Weinviertel, Spätfröste in Mulden sind häufiger. Das Wetter bestimmt den genauen Termin: Knospenstadium und Blüte sind wichtiger als das Datum. Für Spritzungen nur in Österreich zugelassene Mittel verwenden und die Gebrauchsanleitung beachten.</p>
+</main>
+<section class="inv">
+  <div class="wrap">
+    <h2>Bestand</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Obstart</th><th>Sorte</th><th>Gepflanzt</th><th>Form</th></tr></thead>
+        <tbody id="trees"></tbody>
+      </table>
+    </div>
+    <div class="others" id="others"></div>
+  </div>
+</section>
+<footer class="wrap">Junge Bäume (Pflanzjahr 2026) sind in den Aufgaben orange markiert.</footer>
+
+<script src="daten.js"></script>
+<script>
+{
+const trees=TREES,others=OTHERS;
+
+
+
+
+
+
+
+
+
+// t: [months, cat, groups, title, text, young?]
+
+
+const now=new Date().getMonth()+1;
+let mon=now,filt=null;
+try{const s=JSON.parse(localStorage.getItem("gj")||"{}");if(s.f&&G.includes(s.f))filt=s.f}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const match=t=>t[0].includes(mon)&&(!filt||t[2].includes(filt));
+const $=id=>document.getElementById(id);
+
+function draw(){
+  $("months").innerHTML=MS.map((m,i)=>{const n=T.filter(t=>t[0].includes(i+1)&&(!filt||t[2].includes(filt))).length;return `<button type="button" data-m="${i+1}" aria-pressed="${i+1===mon}" class="${i+1===now?"now":""}" aria-label="${M[i]}, ${n} Aufgaben">${m}<small>${n}</small></button>`}).join("");
+  $("filters").innerHTML=[null,...G].map(g=>`<button type="button" class="chip" data-g="${g||""}" aria-pressed="${g===filt}">${g||"Alle Pflanzen"}</button>`).join("");
+  const list=T.filter(match);
+  $("mname").textContent=M[mon-1];
+  $("mcount").textContent=list.length?`${list.length} Aufgabe${list.length>1?"n":""}${filt?" für "+filt:""}${mon===now?" · aktueller Monat":""}`:"";
+  $("cats").innerHTML=list.length?Object.entries(CATS).map(([k,[name,col]])=>{const ts=list.filter(t=>t[1]===k);if(!ts.length)return "";return `<div class="cat"><h3><i style="background:${col}"></i>${name}</h3>${ts.map(t=>`<div class="task"><b>${esc(t[3])}</b><p>${esc(t[4])}</p><div class="tags">${t[5]?'<span class="young">besonders Jungbäume</span>':""}${t[2].map(g=>`<span>${esc(g)}</span>`).join("")}</div></div>`).join("")}</div>`}).join(""):`<p class="empty">In diesem Monat steht für ${filt?esc(filt):"diese Auswahl"} nichts an.</p>`;
+}
+$("trees").innerHTML=trees.map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td class="${t[2]===2026?"y":""}">${t[2]}</td><td>${esc(t[3])}</td></tr>`).join("");
+$("others").innerHTML=others.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("months").addEventListener("click",e=>{const b=e.target.closest("button");if(b){mon=+b.dataset.m;draw()}});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.g||null;try{localStorage.setItem("gj",JSON.stringify({f:filt}))}catch(x){}draw()});
+addEventListener("claude:export",e=>e.detail.setRows("#cats",T.map(t=>({Monate:t[0].map(m=>M[m-1]).join(", "),Kategorie:CATS[t[1]][0],Pflanzen:t[2].join(", "),Aufgabe:t[3],Details:t[4]}))));
+draw();
+}
+</script>
+</body>
+</html>
